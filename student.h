@@ -1,5 +1,7 @@
 #pragma once
 #include "user.h"
+
+
 namespace ICPFinal {
 
 	using namespace System;
@@ -32,6 +34,11 @@ namespace ICPFinal {
 			//
 			//TODO: Add the constructor code here
 			//
+		}
+		student(User^ u)
+		{
+			InitializeComponent();
+			user = u;
 		}
 
 	protected:
@@ -145,6 +152,7 @@ namespace ICPFinal {
 			this->btnsubmit->TabIndex = 5;
 			this->btnsubmit->Text = L"Submit";
 			this->btnsubmit->UseVisualStyleBackColor = false;
+			this->btnsubmit->Click += gcnew System::EventHandler(this, &student::btnsubmit_Click);
 			// 
 			// btnback
 			// 
@@ -155,6 +163,7 @@ namespace ICPFinal {
 			this->btnback->TabIndex = 6;
 			this->btnback->Text = L"Back";
 			this->btnback->UseVisualStyleBackColor = true;
+			this->btnback->Click += gcnew System::EventHandler(this, &student::btnback_Click);
 			// 
 			// pictureBox1
 			// 
@@ -212,5 +221,64 @@ namespace ICPFinal {
 	}
 	private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
+private: System::Void btnback_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
+private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ email = txtUsername->Text->Trim();
+	String^ password = txtpassword->Text->Trim();
+
+	// Check nothing was left empty
+	bool isValid = true;
+	if (email->Length == 0) {
+		MessageBox::Show("Please enter your email");
+		isValid = false;
+	}
+	if (password->Length == 0) {
+		MessageBox::Show("Please enter your password");
+		isValid = false;
+	}
+
+	if (isValid) {
+		// Data is valid, now check the email and password against the users table
+		try {
+			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->Open();
+			sqlCmd->Connection = sqlConn;
+			sqlCmd->Parameters->Clear();
+			sqlCmd->CommandText = "SELECT * FROM users WHERE email = @email "
+				"AND password_hash = @password AND role = 'student' AND is_active = 1";
+			sqlCmd->Parameters->AddWithValue("@email", email);
+			sqlCmd->Parameters->AddWithValue("@password", password);// change if passwords get hashed in the sql
+			sqlDR = sqlCmd->ExecuteReader();
+
+			if (sqlDR->Read()) {
+				// Student found, fill in the user so the other forms know who signed in
+				user->id = Convert::ToInt32(sqlDR["id"]);
+				user->fName = sqlDR["first_name"]->ToString();
+				user->lName = sqlDR["last_name"]->ToString();
+				user->email = sqlDR["email"]->ToString();
+				user->roleNum = 2;
+				sqlDR->Close();
+				sqlConn->Close();
+
+				// Hide the sign in form and open the student page
+				this->Hide();
+				ICPFinal::studentpage studentPage(user);// pass the user so the student forms know who signed in
+				studentPage.ShowDialog();
+				this->Close();
+			}
+			else {
+				sqlDR->Close();
+				sqlConn->Close();
+				MessageBox::Show("Email or password is incorrect");// no matching row
+			}
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Login Failed " + ex->Message);
+			sqlConn->Close();
+		}
+	}
+}
 };
 }

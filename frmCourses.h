@@ -1,5 +1,6 @@
 #pragma once
 #include "user.h"
+
 namespace ICPFinal {
 
 	using namespace System;

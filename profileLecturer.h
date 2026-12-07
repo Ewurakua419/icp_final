@@ -1,4 +1,5 @@
 #pragma once
+#include "user.h"
 
 namespace ICPFinal {
 
@@ -7,20 +8,32 @@ namespace ICPFinal {
 	using namespace System::Collections;
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
-	using namespace System::Drawing;
+	using namespace System::Drawing;using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for profileLecturer
 	/// </summary>
 	public ref class profileLecturer : public System::Windows::Forms::Form
 	{
+		MySqlConnection^ sqlConn = gcnew MySqlConnection();
+		MySqlCommand^ sqlCmd = gcnew MySqlCommand();
+		MySqlDataReader^ sqlDR;
+		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=academicmanagement; CharSet=utf8mb4;";
 	public:
+		User^ user = gcnew User();
+
 		profileLecturer(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+		}
+		profileLecturer(User^ u)
+		{
+			InitializeComponent();
+			user = u;
+			LoadProfile();
 		}
 
 	protected:
@@ -34,6 +47,7 @@ namespace ICPFinal {
 				delete components;
 			}
 		}
+
 	private: System::Windows::Forms::PictureBox^ pboxProfile;
 	protected:
 	private: System::Windows::Forms::Label^ label1;
@@ -168,5 +182,39 @@ namespace ICPFinal {
 
 		}
 #pragma endregion
+		void LoadProfile() {
+			try {
+				sqlConn->ConnectionString = ConnectionStr;
+				sqlConn->Open();
+				sqlCmd->Connection = sqlConn;
+				sqlCmd->Parameters->Clear();
+				// users has the name, lecturers links the user to a department
+				sqlCmd->CommandText = "SELECT users.first_name, users.last_name, users.profile_picture, "
+					"lecturers.academic_title, department.department_name FROM users "
+					"JOIN lecturers ON lecturers.user_id = users.id "
+					"JOIN department ON department.id = lecturers.department_id "
+					"WHERE users.id = @id";
+				sqlCmd->Parameters->AddWithValue("@id", user->id);
+				sqlDR = sqlCmd->ExecuteReader();
+
+				if (sqlDR->Read()) {
+					// Fill in the labels
+					lblname->Text = sqlDR["academic_title"]->ToString() + " " +
+						sqlDR["first_name"]->ToString() + " " + sqlDR["last_name"]->ToString();
+					lblYearofgrad->Text = sqlDR["department_name"]->ToString();
+					pboxProfile->ImageLocation = sqlDR["profile_picture"]->ToString();// path to the picture file
+				}
+				else {
+					MessageBox::Show("No lecturer profile found for this user");
+				}
+
+				sqlDR->Close();
+				sqlConn->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Loading Profile Failed " + ex->Message);
+				sqlConn->Close();
+			}
+		}
 	};
 }

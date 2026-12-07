@@ -1,5 +1,6 @@
 #pragma once
 #include "user.h"
+#include "lecturerpage.h"
 
 namespace ICPFinal {
 
@@ -33,6 +34,11 @@ namespace ICPFinal {
 			//
 			//TODO: Add the constructor code here
 			//
+		}
+		lecturer(User^ u)
+		{
+			InitializeComponent();
+			user = u;
 		}
 
 	protected:
@@ -234,9 +240,64 @@ private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e)
 private: System::Void txtUsername_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void btnback_Click(System::Object^ sender, System::EventArgs^ e) {
-	}
+	this->Close();
+}
 private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ email = txtUsername->Text->Trim();
+	String^ password = txtpassword->Text->Trim();
+
+	// Check nothing was left empty
+	bool isValid = true;
+	if (email->Length == 0) {
+		MessageBox::Show("Please enter your email");
+		isValid = false;
 	}
+	if (password->Length == 0) {
+		MessageBox::Show("Please enter your password");
+		isValid = false;
+	}
+
+	if (isValid) {
+		// Data is valid, now check the email and password against the users table
+		try {
+			sqlConn->ConnectionString = ConnectionStr;
+			sqlConn->Open();
+			sqlCmd->Connection = sqlConn;
+			sqlCmd->Parameters->Clear();
+			sqlCmd->CommandText = "SELECT * FROM users WHERE email = @email "
+				"AND password_hash = @password AND role = 'lecturer' AND is_active = 1";
+			sqlCmd->Parameters->AddWithValue("@email", email);
+			sqlCmd->Parameters->AddWithValue("@password", password);// change if passwords get hashed in the sql
+			sqlDR = sqlCmd->ExecuteReader();
+
+			if (sqlDR->Read()) {
+				// Lecturer found, fill in the user so the other forms know who signed in
+				user->id = Convert::ToInt32(sqlDR["id"]);
+				user->fName = sqlDR["first_name"]->ToString();
+				user->lName = sqlDR["last_name"]->ToString();
+				user->email = sqlDR["email"]->ToString();
+				user->roleNum = 1;
+				sqlDR->Close();
+				sqlConn->Close();
+
+				// Hide the sign in form and open the lecturer page
+				this->Hide();
+				ICPFinal::lecturerpage lecturerPage(user);
+				lecturerPage.ShowDialog();
+				this->Close();
+			}
+			else {
+				sqlDR->Close();
+				sqlConn->Close();
+				MessageBox::Show("Email or password is incorrect");// no matching row
+			}
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Login Failed " + ex->Message);
+			sqlConn->Close();
+		}
+	}
+}
 private: System::Void pictureBox2_Click(System::Object^ sender, System::EventArgs^ e) {
 }
 };

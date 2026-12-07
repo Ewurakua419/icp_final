@@ -214,6 +214,9 @@
     <EmbeddedResource Include="frmstudentCourse.resx">
       <DependentUpon>frmstudentCourse.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmstudentProfile.resx">
+      <DependentUpon>frmstudentProfile.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="lecturer.resx">
       <DependentUpon>lecturer.h</DependentUpon>
     </EmbeddedResource>

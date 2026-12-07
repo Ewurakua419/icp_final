@@ -1,9 +1,11 @@
 #pragma once
+#include "user.h"
 #include "frmCourses.h"
 #include "profileLecturer.h"
 #include "frmDepartment.h"
 #include "frmGrade.h"
 #include "frmReport.h"
+
 
 namespace ICPFinal {
 
@@ -20,12 +22,18 @@ namespace ICPFinal {
 	public ref class lecturerpage : public System::Windows::Forms::Form
 	{
 	public:
+		User^ user = gcnew User();
 		lecturerpage(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+		}
+		lecturerpage(User^ u)
+		{
+			InitializeComponent();
+			user = u;
 		}
 
 	protected:
@@ -192,23 +200,23 @@ namespace ICPFinal {
 	private: System::Void coursesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void viewCoursesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmCourses frmCourses;
+	ICPFinal::frmCourses frmCourses(user);
 	frmCourses.ShowDialog();
 }
 private: System::Void viewProfileToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::profileLecturer frmProf;
-	frmProf.ShowDialog();
+	ICPFinal::profileLecturer profileLecturer(user);
+	profileLecturer.ShowDialog();
 }
 private: System::Void viewDepartmentToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmDepartment frmDept;
-	frmDept.ShowDialog();
+	ICPFinal::frmDepartment frmDepartment(user);
+	frmDepartment.ShowDialog();
 }
 private: System::Void addGradeToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmGrade frmGrades;
-	frmGrades.ShowDialog();
+	ICPFinal::frmGrade frmGrads(user);
+	frmGrade.ShowDialog();
 }
 private: System::Void generateReportToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmReport frmReport;
+	ICPFinal::frmReport frmReport(user);
 	frmReport.ShowDialog();
 }
 };

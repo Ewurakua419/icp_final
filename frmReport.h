@@ -1,4 +1,5 @@
 #pragma once
+#include "user.h"
 
 namespace ICPFinal {
 
@@ -24,7 +25,7 @@ namespace ICPFinal {
 		String^ ConnectionStr = "datasource = localhost; port=3306;"
 			"username=root; password=""; database=AcademicManagement";
 	public:
-
+		User^ user = gcnew User();
 		frmReport(void)
 		{
 			InitializeComponent();
@@ -44,6 +45,12 @@ namespace ICPFinal {
 			dataGridView1->Columns[1]->Width = 50;
 			sqlCmd->Cancel();
 			sqlConn->Close();
+		}
+		frmReport(User^ u)
+		{
+			InitializeComponent();
+			user = u;
+			LoadCourses();
 		}
 
 	protected:
@@ -121,6 +128,7 @@ namespace ICPFinal {
 			this->btnCancel->TabIndex = 44;
 			this->btnCancel->Text = L"Cancel";
 			this->btnCancel->UseVisualStyleBackColor = true;
+			this->btnCancel->Click += gcnew System::EventHandler(this, &frmReport::btnCancel_Click);
 			// 
 			// btnPreview
 			// 
@@ -130,6 +138,7 @@ namespace ICPFinal {
 			this->btnPreview->TabIndex = 43;
 			this->btnPreview->Text = L"Preview";
 			this->btnPreview->UseVisualStyleBackColor = true;
+			this->btnPreview->Click += gcnew System::EventHandler(this, &frmReport::btnPreview_Click);
 			// 
 			// btnSave
 			// 
@@ -214,13 +223,20 @@ void LoadCourses() {
 	sqlConn->ConnectionString = ConnectionStr;
 	sqlConn->Open();
 	sqlCmd->Connection = sqlConn;
-	sqlCmd->CommandText = "SELECT DISTINCT Department FROM department";//reedit to get get the courses when new sql arrives
+	sqlCmd->Parameters->Clear();
+
+	// course_lecturers is the new table in sql/new_tables.sql, change if the sql changes
+	sqlCmd->CommandText = "SELECT DISTINCT courses.course_code FROM courses "
+		"JOIN course_lecturers ON course_lecturers.course_id = courses.id "
+		"JOIN lecturers ON lecturers.id = course_lecturers.lecturer_id "
+		"WHERE lecturers.user_id = @id ORDER BY courses.course_code";
+	sqlCmd->Parameters->AddWithValue("@id", user->id);
 
 	sqlDR = sqlCmd->ExecuteReader();
 	txtCourse->Items->Clear();
 	while (sqlDR->Read())
 	{
-		txtCourse->Items->Add(sqlDR["Course"]->ToString());
+		txtCourse->Items->Add(sqlDR["course_code"]->ToString());
 	}
 
 	sqlDR->Close();
@@ -228,47 +244,83 @@ void LoadCourses() {
 }
 private: System::Void saveFileDialog1_FileOk(System::Object^ sender, System::ComponentModel::CancelEventArgs^ e) {
 }
-	   void pd_PrintPage(Object^ sender, PrintPageEventArgs^ e) {
-		   System::Drawing::Font^ titleFont = gcnew System::Drawing::Font("Arial", 18, FontStyle::Bold);
-		   System::Drawing::Font^ headerFont = gcnew System::Drawing::Font("Arial", 12, FontStyle::Bold);
-		   System::Drawing::Font^ bodyFont = gcnew System::Drawing::Font("Arial", 12);
+void pd_PrintPage(Object^ sender, PrintPageEventArgs^ e) {
+	System::Drawing::Font^ titleFont = gcnew System::Drawing::Font("Arial", 18, FontStyle::Bold);
+	System::Drawing::Font^ headerFont = gcnew System::Drawing::Font("Arial", 12, FontStyle::Bold);
+	System::Drawing::Font^ bodyFont = gcnew System::Drawing::Font("Arial", 12);
 
-		   float left = (float)e->MarginBounds.Left;
-		   float y = (float)e->MarginBounds.Top;
-		   float bottom = (float)e->MarginBounds.Bottom;
+	float left = (float)e->MarginBounds.Left;
+	float y = (float)e->MarginBounds.Top;
+	float bottom = (float)e->MarginBounds.Bottom;
 
-		   // Title
-		   e->Graphics->DrawString("Course Grades Report", titleFont, Brushes::Black, left, y);
-		   y += 40;
-		   e->Graphics->DrawString("Printed: " + DateTime::Now.ToString("dd MMM yyyy HH:mm"),
-			   bodyFont, Brushes::Gray, left, y);
-		   y += 40;
-		   e->Graphics->DrawString("Course: " + txtCourse->Text,
-			   bodyFont, Brushes::Gray, left, y);
-		   y += 40;
+	// Title
+	e->Graphics->DrawString("Course Grades Report", titleFont, Brushes::Black, left, y);
+	y += 40;
+	e->Graphics->DrawString("Printed: " + DateTime::Now.ToString("dd MMM yyyy HH:mm"),
+		bodyFont, Brushes::Gray, left, y);
+	y += 40;
+	e->Graphics->DrawString("Course: " + txtCourse->Text,
+		bodyFont, Brushes::Gray, left, y);
+	y += 40;
 
-		   // Column headers
-		   e->Graphics->DrawString("ID", headerFont, Brushes::Black, left, y);
-		   e->Graphics->DrawString("Grade", headerFont, Brushes::Black, left + 80, y);
-		   y += 25;
-		   e->Graphics->DrawLine(Pens::Black, left, y, (float)e->MarginBounds.Right, y);
-		   y += 10;
+	// Column headers
+	e->Graphics->DrawString("ID", headerFont, Brushes::Black, left, y);
+	e->Graphics->DrawString("Grade", headerFont, Brushes::Black, left + 80, y);
+	y += 25;
+	e->Graphics->DrawLine(Pens::Black, left, y, (float)e->MarginBounds.Right, y);
+	y += 10;
 
-		   // Rows (stops at the bottom of the page and continues on the next)
-		   while (reportRow < sqlDT->Rows->Count) {
-			   if (y + 25 > bottom) {
-				   e->HasMorePages = true;   // another page needed
-				   return;
-			   }
-			   DataRow^ row = sqlDT->Rows[reportRow];
-			   e->Graphics->DrawString(row["id"]->ToString(), bodyFont, Brushes::Black, left, y);
-			   e->Graphics->DrawString(row["Department"]->ToString(), bodyFont, Brushes::Black, left + 80, y);
-			   y += 25;
-			   reportRow++;
-		   }
-		   e->HasMorePages = false;
-	   }
+	// Rows (stops at the bottom of the page and continues on the next)
+	while (reportRow < sqlDT->Rows->Count) {
+		if (y + 25 > bottom) {
+			e->HasMorePages = true;   // another page needed
+			return;
+		}
+		DataRow^ row = sqlDT->Rows[reportRow];
+		e->Graphics->DrawString(row["id"]->ToString(), bodyFont, Brushes::Black, left, y);
+		e->Graphics->DrawString(row["Department"]->ToString(), bodyFont, Brushes::Black, left + 80, y);
+		y += 25;
+		reportRow++;
+	}
+	e->HasMorePages = false;
+}
+void LoadReport() {
+	try {
+		sqlConn->Open();
+		sqlCmd->Parameters->Clear();
+		sqlCmd->CommandText = "SELECT students.index_number AS 'Index Number', "
+			"CONCAT(users.first_name, ' ', users.last_name) AS 'Name', "
+			"course_registrations.score AS 'Score' "
+			"FROM course_registrations "
+			"JOIN students ON students.id = course_registrations.student_id "
+			"JOIN users ON users.id = students.user_id "
+			"JOIN courses ON courses.id = course_registrations.course_id "
+			"WHERE courses.course_code = @code ORDER BY students.index_number";
+		sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
+		sqlDR = sqlCmd->ExecuteReader();
+		sqlDT = gcnew DataTable();//old rows are cleared
+		sqlDT->Load(sqlDR);
+		sqlDR->Close();
+		dataGridView1->DataSource = sqlDT;
+		dataGridView1->Columns[1]->Width = 300;
+		sqlConn->Close();
+	}
+	catch (Exception^ ex) {
+		MessageBox::Show("Loading Report Failed " + ex->Message);
+		sqlConn->Close();
+	}
+}
+	
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (txtCourse->Text->Length == 0) {
+		MessageBox::Show("Please select a course");
+		return;
+	}
+	LoadReport();// make sure the report is for the course picked
+	if (sqlDT->Rows->Count == 0) {
+		MessageBox::Show("No students are registered for " + txtCourse->Text);
+		return;
+	}
 	reportRow = 0;
 	PrintDocument^ pd = gcnew PrintDocument();
 	pd->PrintPage += gcnew PrintPageEventHandler(this, &frmReport::pd_PrintPage);
@@ -279,5 +331,17 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 	preview->ShowDialog();
 }
 
+
+private: System::Void btnPreview_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (txtCourse->Text->Length == 0) {
+		MessageBox::Show("Please select a course");
+	}
+	else {
+		LoadReport();
+	}
+}
+private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
 };
 }

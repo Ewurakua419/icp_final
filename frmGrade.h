@@ -252,9 +252,9 @@ namespace ICPFinal {
 			// 
 			// btnload
 			// 
-			this->btnload->Location = System::Drawing::Point(918, 107);
+			this->btnload->Location = System::Drawing::Point(925, 107);
 			this->btnload->Name = L"btnload";
-			this->btnload->Size = System::Drawing::Size(148, 51);
+			this->btnload->Size = System::Drawing::Size(126, 38);
 			this->btnload->TabIndex = 35;
 			this->btnload->Text = L"Load";
 			this->btnload->UseVisualStyleBackColor = true;
