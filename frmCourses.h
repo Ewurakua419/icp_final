@@ -1,5 +1,5 @@
 #pragma once
-
+#include "user.h"
 namespace ICPFinal {
 
 	using namespace System;
@@ -23,21 +23,21 @@ namespace ICPFinal {
 		String^ ConnectionStr = "datasource = localhost; port=3306;"
 			"username=root; password=""; database=AcademicManagement";
 	public:
-		frmCourses(void)
+		User^ user = gcnew User();
+		frmCourses(void)//remove this later
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
-			sqlConn->ConnectionString = ConnectionStr;
-			sqlConn->Open();
-			sqlCmd->Connection = sqlConn;
-			sqlCmd->CommandText = "SELECT * FROM department ORDER BY id DESC";// change to courses when you get new sql
-			sqlDR = sqlCmd->ExecuteReader();
-			sqlDT->Load(sqlDR);
-			sqlDR->Close();
-			dataGridView1->DataSource = sqlDT;
-			sqlConn->Close();
+			//LoadCourses();
+		}
+		frmCourses(User^ u)
+		{
+			InitializeComponent();
+			user = u;
+			label1->Text = "My Courses";
+			LoadLecturerCourses();
 		}
 
 	protected:
@@ -129,15 +129,67 @@ namespace ICPFinal {
 			this->Controls->Add(this->label1);
 			this->Name = L"frmCourses";
 			this->Text = L"frmCourses";
+			this->Load += gcnew System::EventHandler(this, &frmCourses::frmCourses_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
+		// Loads every course from the courses table into the grid
+		void LoadCourses() {
+			try {
+				sqlConn->ConnectionString = ConnectionStr;
+				sqlConn->Open();
+				sqlCmd->Connection = sqlConn;
+				// AS gives the grid columns readable headings
+				sqlCmd->CommandText = "SELECT course_code AS 'Course Code', course_title AS 'Course Title', "
+					"course_credit AS 'Credits' FROM courses ORDER BY course_code";
+				sqlDR = sqlCmd->ExecuteReader();
+				sqlDT->Load(sqlDR);
+				sqlDR->Close();
+				dataGridView1->DataSource = sqlDT;
+				dataGridView1->Columns[1]->Width = 400;// course titles are long
+				sqlConn->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Loading Courses Failed " + ex->Message);
+				sqlConn->Close();
+			}
+		}
+
+		// Loads only the courses this lecturer teaches into the grid
+		void LoadLecturerCourses() {
+			try {
+				sqlConn->ConnectionString = ConnectionStr;
+				sqlConn->Open();
+				sqlCmd->Connection = sqlConn;
+				sqlCmd->Parameters->Clear();
+				// course_lecturers is the new table in sql/new_tables.sql, change if the sql changes
+				sqlCmd->CommandText = "SELECT DISTINCT courses.course_code AS 'Course Code', "
+					"courses.course_title AS 'Course Title', courses.course_credit AS 'Credits' FROM courses "
+					"JOIN course_lecturers ON course_lecturers.course_id = courses.id "
+					"JOIN lecturers ON lecturers.id = course_lecturers.lecturer_id "
+					"WHERE lecturers.user_id = @id ORDER BY courses.course_code";
+				sqlCmd->Parameters->AddWithValue("@id", user->id);
+				sqlDR = sqlCmd->ExecuteReader();
+				sqlDT->Load(sqlDR);
+				sqlDR->Close();
+				dataGridView1->DataSource = sqlDT;
+				dataGridView1->Columns[1]->Width = 400;// course titles are long
+				sqlConn->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Loading Courses Failed " + ex->Message);
+				sqlConn->Close();
+			}
+		}
+#pragma endregion
 	private: System::Void btnCourseView_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
 
 	}
-	};
+	private: System::Void frmCourses_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }

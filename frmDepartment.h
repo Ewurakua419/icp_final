@@ -1,4 +1,6 @@
 #pragma once
+#include "user.h"
+#include "frmCourses.h"
 
 namespace ICPFinal {
 
@@ -8,19 +10,34 @@ namespace ICPFinal {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
 
 	/// <summary>
 	/// Summary for frmDepartment
 	/// </summary>
 	public ref class frmDepartment : public System::Windows::Forms::Form
 	{
+		MySqlConnection^ sqlConn = gcnew MySqlConnection();
+		MySqlCommand^ sqlCmd = gcnew MySqlCommand();
+		MySqlDataReader^ sqlDR;
+		DataTable^ sqlDT = gcnew DataTable();
+		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=academicmanagement; CharSet=utf8mb4;";
+		int departmentId = 0;
 	public:
+		User^ user = gcnew User();// the signed in lecturer
 		frmDepartment(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+		}
+		frmDepartment(User^ u)
+		{
+			InitializeComponent();
+			user = u;
+			LoadDepartment();
+			LoadDepartmentCourses();
 		}
 
 	protected:
@@ -165,5 +182,60 @@ private: System::Void lblHOD_Click(System::Object^ sender, System::EventArgs^ e)
 }
 private: System::Void picHOD_Click(System::Object^ sender, System::EventArgs^ e) {
 }
+	   void LoadDepartment() {//check later
+		   try {
+			   sqlConn->ConnectionString = ConnectionStr;
+			   sqlConn->Open();
+			   sqlCmd->Connection = sqlConn;
+			   sqlCmd->Parameters->Clear();
+			   sqlCmd->CommandText = "SELECT department.id, department.department_name FROM lecturers "
+				   "JOIN department ON department.id = lecturers.department_id "
+				   "WHERE lecturers.user_id = @id";
+			   sqlCmd->Parameters->AddWithValue("@id", user->id);
+			   sqlDR = sqlCmd->ExecuteReader();
+
+			   if (sqlDR->Read()) {
+				   departmentId = Convert::ToInt32(sqlDR["id"]);
+				   this->Text = sqlDR["department_name"]->ToString();
+			   }
+			   else {
+				   MessageBox::Show("No department found for this lecturer");
+			   }
+
+			   // HOD is not in the sql yet, change when there is a head of department column
+			   lblHOD->Text = "Not set";
+
+			   sqlDR->Close();
+			   sqlConn->Close();
+		   }
+		   catch (Exception^ ex) {
+			   MessageBox::Show("Loading Department Failed " + ex->Message);
+			   sqlConn->Close();
+		   }
+	   }
+	   // Loads the courses taught in this department's programmes into the grid
+	   void LoadDepartmentCourses() {
+		   try {
+			   sqlConn->Open();
+			   sqlCmd->Parameters->Clear();
+			   // courses link to a department through programme_courses and programmes
+			   sqlCmd->CommandText = "SELECT DISTINCT courses.course_code AS 'Course Code', "
+				   "courses.course_title AS 'Course Title', courses.course_credit AS 'Credits' FROM courses "
+				   "JOIN programme_courses ON programme_courses.course_id = courses.id "
+				   "JOIN programmes ON programmes.id = programme_courses.programme_id "
+				   "WHERE programmes.department_id = @dept ORDER BY courses.course_code";
+			   sqlCmd->Parameters->AddWithValue("@dept", departmentId);
+			   sqlDR = sqlCmd->ExecuteReader();
+			   sqlDT->Load(sqlDR);
+			   sqlDR->Close();
+			   dataGridView1->DataSource = sqlDT;
+			   dataGridView1->Columns[1]->Width = 400;// course titles are long
+			   sqlConn->Close();
+		   }
+		   catch (Exception^ ex) {
+			   MessageBox::Show("Loading Courses Failed " + ex->Message);
+			   sqlConn->Close();
+		   }
+	   }
 };
 }
