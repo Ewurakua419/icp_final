@@ -431,6 +431,27 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 		try {
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
+			// The admin has to clear the student for this session first (Administration > Student Clearance)
+			// -1 = registration is not open, 0 = not cleared, 1 = cleared
+			sqlCmd->CommandText = "SELECT IFNULL(MAX(IFNULL(student_clearances.cleared_for_registration, 0)), -1) "
+				"FROM academic_sessions "
+				"JOIN students ON students.user_id = @id "
+				"LEFT JOIN student_clearances ON student_clearances.session_id = academic_sessions.id "
+				"AND student_clearances.student_id = students.id "
+				"WHERE academic_sessions.is_active = 1 AND academic_sessions.registration_open = 1";
+			sqlCmd->Parameters->AddWithValue("@id", user->id);
+			int cleared = Convert::ToInt32(sqlCmd->ExecuteScalar());
+			if (cleared != 1) {
+				sqlConn->Close();
+				if (cleared == -1) {
+					MessageBox::Show("Registration is not open right now");
+				}
+				else {
+					MessageBox::Show("You have not been cleared for registration this session. Please contact the Registry.");
+				}
+				return;
+			}
+			sqlCmd->Parameters->Clear();
 			// student, course and the active session are looked up in one go
 			sqlCmd->CommandText = "INSERT INTO enrollments (student_id, course_id, session_id, semester) "
 				"SELECT students.id, courses.id, academic_sessions.id, @semester "

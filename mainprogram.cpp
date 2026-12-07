@@ -4,6 +4,7 @@
 #include "user.h"
 #include "mainLogin.h"
 #include "lecturerpage.h"
+#include "admin.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
@@ -25,6 +26,11 @@ int main(array<String^>^ args) {
 			ICPFinal::student studentlogin(user);
 			Application::Run(% studentlogin);
 		}
+        else if (user->roleNum == 3) {
+            ICPFinal::admin adminlogin(user);
+            Application::Run(% adminlogin);
+        }
+    
     }
     else {
         MessageBox::Show("Authentication Canceled", "", MessageBoxButtons::OK);
