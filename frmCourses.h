@@ -22,7 +22,7 @@ namespace ICPFinal {
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
 		String^ ConnectionStr = "datasource = localhost; port=3306;"
-			"username=root; password=""; database=AcademicManagement";
+			"username=root; password=""; database=academicmanagement";
 	public:
 		User^ user = gcnew User();
 		frmCourses(void)//remove this later
@@ -31,7 +31,7 @@ namespace ICPFinal {
 			//
 			//TODO: Add the constructor code here
 			//
-			//LoadCourses();
+			LoadCourses();
 		}
 		frmCourses(User^ u)
 		{
@@ -185,7 +185,7 @@ namespace ICPFinal {
 				sqlConn->Close();
 			}
 		}
-#pragma endregion
+
 	private: System::Void btnCourseView_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
 

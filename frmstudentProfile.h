@@ -14,7 +14,7 @@ namespace ICPFinal {
 	/// <summary>
 	/// Summary for frmProfile
 	/// </summary>
-	public ref class frmProfile : public System::Windows::Forms::Form
+	public ref class frmstudentProfile : public System::Windows::Forms::Form
 	{
 		MySqlConnection^ sqlConn = gcnew MySqlConnection();
 		MySqlCommand^ sqlCmd = gcnew MySqlCommand();
@@ -23,7 +23,7 @@ namespace ICPFinal {
 	public:
 		User^ user = gcnew User();// the signed in student
 
-		frmProfile(void)
+		frmstudentProfile(void)
 		{
 			InitializeComponent();
 			//
@@ -32,7 +32,7 @@ namespace ICPFinal {
 		}
 
 		// studentpage.h passes in the signed in student
-		frmProfile(User^ u)
+		frmstudentProfile(User^ u)
 		{
 			InitializeComponent();
 			user = u;
@@ -43,7 +43,7 @@ namespace ICPFinal {
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
-		~frmProfile()
+		~frmstudentProfile()
 		{
 			if (components)
 			{
@@ -137,7 +137,7 @@ namespace ICPFinal {
 			this->lblname->Size = System::Drawing::Size(70, 25);
 			this->lblname->TabIndex = 4;
 			this->lblname->Text = L"label4";
-			this->lblname->Click += gcnew System::EventHandler(this, &frmProfile::label4_Click);
+			this->lblname->Click += gcnew System::EventHandler(this, &frmstudentProfile::label4_Click);
 			// 
 			// panel1
 			// 
@@ -181,7 +181,7 @@ namespace ICPFinal {
 			this->label8->Size = System::Drawing::Size(308, 37);
 			this->label8->TabIndex = 9;
 			this->label8->Text = L"Year of Graduation";
-			this->label8->Click += gcnew System::EventHandler(this, &frmProfile::label8_Click);
+			this->label8->Click += gcnew System::EventHandler(this, &frmstudentProfile::label8_Click);
 			// 
 			// frmProfile
 			// 

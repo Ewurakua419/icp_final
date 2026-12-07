@@ -213,7 +213,7 @@ private: System::Void viewDepartmentToolStripMenuItem_Click(System::Object^ send
 }
 private: System::Void addGradeToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	ICPFinal::frmGrade frmGrads(user);
-	frmGrade.ShowDialog();
+	frmGrads.ShowDialog();
 }
 private: System::Void generateReportToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	ICPFinal::frmReport frmReport(user);

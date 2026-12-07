@@ -297,10 +297,11 @@ namespace ICPFinal {
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
-			// course_lecturers is the new table in sql/new_tables.sql, change if the sql changes
+			// CHANGED: course_lecturers -> course_allocations (new sql)
+			// course_allocations says which lecturer teaches which course
 			sqlCmd->CommandText = "SELECT DISTINCT courses.course_code FROM courses "
-				"JOIN course_lecturers ON course_lecturers.course_id = courses.id "
-				"JOIN lecturers ON lecturers.id = course_lecturers.lecturer_id "
+				"JOIN course_allocations ON course_allocations.course_id = courses.id "
+				"JOIN lecturers ON lecturers.id = course_allocations.lecturer_id "
 				"WHERE lecturers.user_id = @id ORDER BY courses.course_code";
 			sqlCmd->Parameters->AddWithValue("@id", user->id);
 			sqlDR = sqlCmd->ExecuteReader();
@@ -318,18 +319,22 @@ namespace ICPFinal {
 		}
 	}
 
-	// Loads the students registered for the picked course
+	// Loads the grid: every student enrolled in the picked course and their grade
+	// find is what was typed in Find Student, empty means show everyone
 	void LoadGrades(String^ find) {
 		try {
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
+			// CHANGED: reads enrollments + grades instead of course_registrations
+			// LEFT JOIN so students with no grade yet still show, with an empty score
 			sqlCmd->CommandText = "SELECT students.index_number AS 'Index Number', "
 				"CONCAT(users.first_name, ' ', users.last_name) AS 'Name', "
-				"course_registrations.score AS 'Score', course_registrations.grade_letter AS 'Grade' "
-				"FROM course_registrations "
-				"JOIN students ON students.id = course_registrations.student_id "
+				"grades.score AS 'Score', grades.grade_letter AS 'Grade' "
+				"FROM enrollments "
+				"JOIN students ON students.id = enrollments.student_id "
 				"JOIN users ON users.id = students.user_id "
-				"JOIN courses ON courses.id = course_registrations.course_id "
+				"JOIN courses ON courses.id = enrollments.course_id "
+				"LEFT JOIN grades ON grades.enrollment_id = enrollments.id "
 				"WHERE courses.course_code = @code AND (students.index_number LIKE @find "
 				"OR users.first_name LIKE @find OR users.last_name LIKE @find) "
 				"ORDER BY students.index_number";
@@ -347,228 +352,183 @@ namespace ICPFinal {
 			sqlConn->Close();
 		}
 	}
-	void LoadStudents(String^ find) {
+
+	// CHANGED: LoadStudents fills txtStudent items, it no longer copies LoadGrades
+	// Loads the Student box (txtStudent) with the students enrolled in the picked course
+	// Each item is "index - name" so the lecturer sees the name and we still have the index number
+	void LoadStudents() {
 		try {
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
-			sqlCmd->CommandText = "SELECT students.index_number AS 'Index Number', "
-				"CONCAT(users.first_name, ' ', users.last_name) AS 'Name', "
-				"course_registrations.score AS 'Score', course_registrations.grade_letter AS 'Grade' "
-				"FROM course_registrations "
-				"JOIN students ON students.id = course_registrations.student_id "
+			sqlCmd->CommandText = "SELECT students.index_number, "
+				"CONCAT(users.first_name, ' ', users.last_name) AS full_name "
+				"FROM enrollments "
+				"JOIN students ON students.id = enrollments.student_id "
 				"JOIN users ON users.id = students.user_id "
-				"JOIN courses ON courses.id = course_registrations.course_id "
-				"WHERE courses.course_code = @code AND (students.index_number LIKE @find "
-				"OR users.first_name LIKE @find OR users.last_name LIKE @find) "
+				"JOIN courses ON courses.id = enrollments.course_id "
+				"WHERE courses.course_code = @code "
 				"ORDER BY students.index_number";
 			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
-			sqlCmd->Parameters->AddWithValue("@find", "%" + find + "%");// % matches anything around it
 			sqlDR = sqlCmd->ExecuteReader();
-			sqlDT->Load(sqlDR);
+			txtStudent->Items->Clear();
+			// CHANGED: sqlDT->Load(sqlDR) used to run first and left nothing to read
+			while (sqlDR->Read())// read straight from sqlDR, sqlDT->Load would use up the rows first
+			{
+				txtStudent->Items->Add(sqlDR["index_number"]->ToString() + " - " + sqlDR["full_name"]->ToString());
+			}
 			sqlDR->Close();
-			txtStudent->DataSource = sqlDT;
 			sqlConn->Close();
 		}
 		catch (Exception^ ex) {
-			MessageBox::Show("Loading Grades Failed " + ex->Message);
+			MessageBox::Show("Loading Students Failed " + ex->Message);
 			sqlConn->Close();
 		}
 	}
-	void SaveGrade() {
-		String^ course = txtCourse->Text;
-		String^ index = txtStudent->Text->Trim();
-		double score = 0;
 
-		// Check the inputs
+	// The Student box shows "index - name", so the index number is the part before " - "
+	// CHANGED: new helper, the Student box shows "index - name"
+	String^ GetIndexNumber() {
+		String^ text = txtStudent->Text;
+		if (text->Contains(" - ")) {
+			text = text->Substring(0, text->IndexOf(" - "));
+		}
+		return text->Trim();
+	}
+
+	// Checks the course, student and score boxes before Save or Update
+	// CHANGED: new helper, the checks Save and Update share
+	bool CheckInputs(double% score) {
 		bool isValid = true;
-		if (course->Length == 0) {
+		if (txtCourse->Text->Length == 0) {
 			MessageBox::Show("Please select a course");
 			isValid = false;
 		}
-		if (index->Length == 0) {
-			MessageBox::Show("Please enter the student's index number");
+		if (GetIndexNumber()->Length == 0) {
+			MessageBox::Show("Please select a student");
 			isValid = false;
 		}
 		if (!Double::TryParse(txtScore->Text->Trim(), score) || score < 0 || score > 100) {
 			MessageBox::Show("Please enter a score between 0 and 100");
 			isValid = false;
 		}
-
-		if (isValid) {
-			// Data is valid, now update the student's registration for this course
-			try {
-				sqlConn->Open();
-				sqlCmd->Parameters->Clear();
-				sqlCmd->CommandText = "UPDATE course_registrations "
-					"JOIN students ON students.id = course_registrations.student_id "
-					"JOIN courses ON courses.id = course_registrations.course_id "
-					"SET course_registrations.score = @score, course_registrations.grade_letter = "
-					"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
-					"WHERE students.index_number = @index AND courses.course_code = @code";
-				sqlCmd->Parameters->AddWithValue("@score", score);
-				sqlCmd->Parameters->AddWithValue("@index", index);
-				sqlCmd->Parameters->AddWithValue("@code", course);
-				int rows = sqlCmd->ExecuteNonQuery();
-				sqlConn->Close();
-
-				if (rows == 0) {
-					MessageBox::Show("This student is not registered for " + course);// no registration row to update
-				}
-				else {
-					MessageBox::Show("Grade saved");
-					LoadGrades("");
-				}
-			}
-			catch (Exception^ ex) {
-				MessageBox::Show("Saving Grade Failed " + ex->Message);
-				sqlConn->Close();
-			}
-		}
+		return isValid;
 	}
 
-	private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
-		String^ course = txtCourse->Text;
-		String^ index = txtStudent->Text->Trim();
-		double score = 0;
-
-		// Check the inputs
-		bool isValid = true;
-		if (course->Length == 0) {
-			MessageBox::Show("Please select a course");
-			isValid = false;
-		}
-		if (index->Length == 0) {
-			MessageBox::Show("Please enter the student's index number");
-			isValid = false;
-		}
-		if (!Double::TryParse(txtScore->Text->Trim(), score) || score < 0 || score > 100) {
-			MessageBox::Show("Please enter a score between 0 and 100");
-			isValid = false;
-		}
-
-		if (isValid) {
-			// Data is valid, now update the student's registration for this course
-			try {
-				sqlConn->Open();
-				sqlCmd->Parameters->Clear();
-				sqlCmd->CommandText = "UPDATE course_registrations "
-					"JOIN students ON students.id = course_registrations.student_id "
-					"JOIN courses ON courses.id = course_registrations.course_id "
-					"SET course_registrations.score = @score, course_registrations.grade_letter = "
-					"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
-					"WHERE students.index_number = @index AND courses.course_code = @code";
-				sqlCmd->Parameters->AddWithValue("@score", score);
-				sqlCmd->Parameters->AddWithValue("@index", index);
-				sqlCmd->Parameters->AddWithValue("@code", course);
-				int rows = sqlCmd->ExecuteNonQuery();
-				sqlConn->Close();
-
-				if (rows == 0) {
-					MessageBox::Show("This student is not registered for " + course);// no registration row to update
-				}
-				else {
-					MessageBox::Show("Grade saved");
-					LoadGrades("");
-				}
-			}
-			catch (Exception^ ex) {
-				MessageBox::Show("Saving Grade Failed " + ex->Message);
-				sqlConn->Close();
-			}
-	}
-};
+	// CHANGED: Save now INSERTs into the new grades table (was INSERT ... SET ... WHERE, not valid sql)
+	// Save inserts a new grade for the student
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ course = txtCourse->Text;
-	String^ index = txtStudent->Text->Trim();
-	double^ score = 0.0;
-	try {
+	double score = 0;
+	if (CheckInputs(score)) {
+		// Data is valid, now insert the grade
+		try {
+			sqlConn->Open();
+			sqlCmd->Parameters->Clear();
+			// enrollment id comes from the student and course, the letter comes from grading_scale
+			sqlCmd->CommandText = "INSERT INTO grades (enrollment_id, score, grade_letter) "
+				"SELECT enrollments.id, @score, "
+				"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
+				"FROM enrollments "
+				"JOIN students ON students.id = enrollments.student_id "
+				"JOIN courses ON courses.id = enrollments.course_id "
+				"WHERE students.index_number = @index AND courses.course_code = @code LIMIT 1";
+			sqlCmd->Parameters->AddWithValue("@score", score);
+			sqlCmd->Parameters->AddWithValue("@index", GetIndexNumber());
+			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
+			int rows = sqlCmd->ExecuteNonQuery();
+			sqlConn->Close();
 
-		score = Double::Parse(txtScore->Text->Trim());
-	}
-	catch (FormatException^) {
-		MessageBox::Show("Please enter a valid score");
-		return;
-	}
-	try {
-		sqlConn->Open();
-		sqlCmd->Parameters->Clear();
-		sqlCmd->CommandText = "Insert into course_registrations "
-			"JOIN students ON students.id = course_registrations.student_id "
-			"JOIN courses ON courses.id = course_registrations.course_id "
-			"SET course_registrations.score = @score, course_registrations.grade_letter = "
-			"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
-			"WHERE students.index_number = @index AND courses.course_code = @code";
-		sqlCmd->Parameters->AddWithValue("@score", score);
-		sqlCmd->Parameters->AddWithValue("@index", index);
-		sqlCmd->Parameters->AddWithValue("@code", course);
-		int rows = sqlCmd->ExecuteNonQuery();
-		sqlConn->Close();
-
-		if (rows == 0) {
-			MessageBox::Show("This student is not registered for " + course);// no registration row to update
+			if (rows == 0) {
+				MessageBox::Show("This student is not enrolled in " + txtCourse->Text);// no enrollment to grade
+			}
+			else {
+				MessageBox::Show("Grade saved");
+				LoadGrades("");
+			}
 		}
-		else {
-			MessageBox::Show("Grade saved");
-			LoadGrades("");
+		catch (MySqlException^ ex) {
+			if (ex->Number == 1062) {
+				MessageBox::Show("This student already has a grade, use Update to change it");// 1062 is MySQL's duplicate entry error
+			}
+			else {
+				MessageBox::Show("Saving Grade Failed " + ex->Message);
+			}
+			sqlConn->Close();
 		}
-	}
-	catch (Exception^ ex) {
-		MessageBox::Show("Saving Grade Failed " + ex->Message);
-		sqlConn->Close();
 	}
 }
+	   // CHANGED: Update was missing a closing }, which broke every file after this one
+	   // Update changes a grade that was already saved
+private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
+	double score = 0;
+	if (CheckInputs(score)) {
+		// Data is valid, now update the grade
+		try {
+			sqlConn->Open();
+			sqlCmd->Parameters->Clear();
+			sqlCmd->CommandText = "UPDATE grades "
+				"JOIN enrollments ON enrollments.id = grades.enrollment_id "
+				"JOIN students ON students.id = enrollments.student_id "
+				"JOIN courses ON courses.id = enrollments.course_id "
+				"SET grades.score = @score, grades.grade_letter = "
+				"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
+				"WHERE students.index_number = @index AND courses.course_code = @code";
+			sqlCmd->Parameters->AddWithValue("@score", score);
+			sqlCmd->Parameters->AddWithValue("@index", GetIndexNumber());
+			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
+			int rows = sqlCmd->ExecuteNonQuery();
+			sqlConn->Close();
 
+			if (rows == 0) {
+				MessageBox::Show("No grade saved yet for this student, use Save first");// nothing to update
+			}
+			else {
+				MessageBox::Show("Grade updated");
+				LoadGrades("");
+			}
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Updating Grade Failed " + ex->Message);
+			sqlConn->Close();
+		}
+	}
+}
+	   // CHANGED: was empty
+	   // Picking a course shows its students and grades in the grid
 private: System::Void txtDepartment_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+	LoadGrades("");
 }
+	   // CHANGED: now just calls LoadStudents()
+	   // Load fills the Student box for the picked course
 private: System::Void btnload_Click(System::Object^ sender, System::EventArgs^ e) {
-	
-	try {
-		sqlConn->Open();
-		sqlCmd->Parameters->Clear();
-		sqlCmd->CommandText = "SELECT CONCAT(users.first_name, ' ', users.last_name) as full_name "
-			"FROM course_registrations "
-			"JOIN students ON students.id = course_registrations.student_id "
-			"JOIN users ON users.id = students.user_id "
-			"JOIN courses ON courses.id = course_registrations.course_id "
-			"WHERE courses.course_code = @code "
-			"ORDER BY students.index_number";
-		sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
-		sqlDR = sqlCmd->ExecuteReader();
-		sqlDT->Load(sqlDR);
-		txtStudent->Items->Clear();
-		while (sqlDR->Read())
-		{
-			txtStudent->Items->Add(sqlDR["full_name"]->ToString());
-		}
-		sqlDR->Close();
-		sqlConn->Close();
+	if (txtCourse->Text->Length == 0) {
+		MessageBox::Show("Please select a course first");
 	}
-	catch (Exception^ ex) {
-		MessageBox::Show("Loading Students Failed " + ex->Message);
-		sqlConn->Close();
+	else {
+		LoadStudents();
 	}
 }
+	   // CHANGED: deletes the row from grades instead of clearing columns
+	   // Delete removes the grade, the student stays enrolled in the course
 private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ index = txtStudent->Text->Trim();
+	String^ index = GetIndexNumber();
 	if (index->Length == 0 || txtCourse->Text->Length == 0) {
 		MessageBox::Show("Please select a course and a student");
 		return;
 	}
-	if (MessageBox::Show("Clear the grade for " + index + "?", "Delete Grade",
+	if (MessageBox::Show("Delete the grade for " + index + "?", "Delete Grade",
 		MessageBoxButtons::YesNo) == System::Windows::Forms::DialogResult::Yes) {
 		try {
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
-			sqlCmd->CommandText = "UPDATE course_registrations "
-				"JOIN students ON students.id = course_registrations.student_id "
-				"JOIN courses ON courses.id = course_registrations.course_id "
-				"SET course_registrations.score = NULL, course_registrations.grade_letter = NULL "
+			sqlCmd->CommandText = "DELETE grades FROM grades "
+				"JOIN enrollments ON enrollments.id = grades.enrollment_id "
+				"JOIN students ON students.id = enrollments.student_id "
+				"JOIN courses ON courses.id = enrollments.course_id "
 				"WHERE students.index_number = @index AND courses.course_code = @code";
 			sqlCmd->Parameters->AddWithValue("@index", index);
 			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
 			sqlCmd->ExecuteNonQuery();
 			sqlConn->Close();
-			txtStudent->Text = "";
 			txtScore->Text = "";
 			LoadGrades("");
 		}
@@ -578,6 +538,7 @@ private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^
 		}
 	}
 }
+	   // Find shows only the students whose index number or name matches
 private: System::Void btnFind_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (txtCourse->Text->Length == 0) {
 		MessageBox::Show("Please select a course first");
@@ -590,3 +551,4 @@ private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^
 	this->Close();
 }
 };
+}

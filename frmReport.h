@@ -23,7 +23,7 @@ namespace ICPFinal {
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDT = gcnew DataTable();
 		String^ ConnectionStr = "datasource = localhost; port=3306;"
-			"username=root; password=""; database=AcademicManagement";
+			"username=root; password=""; database=academicmanagement";
 	public:
 		User^ user = gcnew User();
 		frmReport(void)
@@ -227,8 +227,8 @@ void LoadCourses() {
 
 	// course_lecturers is the new table in sql/new_tables.sql, change if the sql changes
 	sqlCmd->CommandText = "SELECT DISTINCT courses.course_code FROM courses "
-		"JOIN course_lecturers ON course_lecturers.course_id = courses.id "
-		"JOIN lecturers ON lecturers.id = course_lecturers.lecturer_id "
+		"JOIN course_allocations ON course_allocations.course_id = courses.id "
+		"JOIN lecturers ON lecturers.id = course_allocations.lecturer_id "
 		"WHERE lecturers.user_id = @id ORDER BY courses.course_code";
 	sqlCmd->Parameters->AddWithValue("@id", user->id);
 
@@ -264,8 +264,10 @@ void pd_PrintPage(Object^ sender, PrintPageEventArgs^ e) {
 	y += 40;
 
 	// Column headers
-	e->Graphics->DrawString("ID", headerFont, Brushes::Black, left, y);
-	e->Graphics->DrawString("Grade", headerFont, Brushes::Black, left + 80, y);
+	e->Graphics->DrawString("Index Number", headerFont, Brushes::Black, left, y);
+	e->Graphics->DrawString("Name", headerFont, Brushes::Black, left + 160, y);
+	e->Graphics->DrawString("Score", headerFont, Brushes::Black, left + 460, y);
+	e->Graphics->DrawString("Grade", headerFont, Brushes::Black, left + 560, y);
 	y += 25;
 	e->Graphics->DrawLine(Pens::Black, left, y, (float)e->MarginBounds.Right, y);
 	y += 10;
@@ -276,9 +278,12 @@ void pd_PrintPage(Object^ sender, PrintPageEventArgs^ e) {
 			e->HasMorePages = true;   // another page needed
 			return;
 		}
+
 		DataRow^ row = sqlDT->Rows[reportRow];
-		e->Graphics->DrawString(row["id"]->ToString(), bodyFont, Brushes::Black, left, y);
-		e->Graphics->DrawString(row["Department"]->ToString(), bodyFont, Brushes::Black, left + 80, y);
+		e->Graphics->DrawString(row["Index Number"]->ToString(), bodyFont, Brushes::Black, left, y);
+		e->Graphics->DrawString(row["Name"]->ToString(), bodyFont, Brushes::Black, left + 160, y);
+		e->Graphics->DrawString(row["Score"]->ToString(), bodyFont, Brushes::Black, left + 460, y);
+		e->Graphics->DrawString(row["Grade"]->ToString(), bodyFont, Brushes::Black, left + 560, y);
 		y += 25;
 		reportRow++;
 	}
@@ -290,11 +295,12 @@ void LoadReport() {
 		sqlCmd->Parameters->Clear();
 		sqlCmd->CommandText = "SELECT students.index_number AS 'Index Number', "
 			"CONCAT(users.first_name, ' ', users.last_name) AS 'Name', "
-			"course_registrations.score AS 'Score' "
-			"FROM course_registrations "
-			"JOIN students ON students.id = course_registrations.student_id "
+			"grades.score AS 'Score', grades.grade_letter AS 'Grade' "
+			"FROM enrollments "
+			"JOIN students ON students.id = enrollments.student_id "
 			"JOIN users ON users.id = students.user_id "
-			"JOIN courses ON courses.id = course_registrations.course_id "
+			"JOIN courses ON courses.id = enrollments.course_id "
+			"LEFT JOIN grades ON grades.enrollment_id = enrollments.id "// students with no grade yet still print
 			"WHERE courses.course_code = @code ORDER BY students.index_number";
 		sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
 		sqlDR = sqlCmd->ExecuteReader();

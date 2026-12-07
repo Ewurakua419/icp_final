@@ -1,4 +1,8 @@
 #pragma once
+#include "user.h"
+#include "frmstudentProfile.h"
+#include "frmstudentCourse.h"
+#include "frmCourses.h"
 
 namespace ICPFinal {
 
@@ -15,6 +19,7 @@ namespace ICPFinal {
 	public ref class studentpage : public System::Windows::Forms::Form
 	{
 	public:
+		User^ user = gcnew User();
 		studentpage(void)
 		{
 			InitializeComponent();
@@ -22,6 +27,12 @@ namespace ICPFinal {
 			//TODO: Add the constructor code here
 			//
 		}
+		studentpage(User^ u)
+		{
+			InitializeComponent();
+			user = u;
+		}
+
 
 	protected:
 		/// <summary>
@@ -158,6 +169,7 @@ namespace ICPFinal {
 			this->viewCourseToolStripMenuItem->Name = L"viewCourseToolStripMenuItem";
 			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->viewCourseToolStripMenuItem->Text = L"View Course";
+			this->viewCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewCourseToolStripMenuItem_Click);
 			// 
 			// viewLecturersToolStripMenuItem
 			// 
@@ -193,5 +205,17 @@ namespace ICPFinal {
 #pragma endregion
 	private: System::Void studentpage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
+	private: System::Void viewProfileToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		ICPFinal::frmstudentProfile frmProf(user);// so the profile knows whose profile to load
+		frmProf.ShowDialog();
+	}
+private: System::Void registerCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	ICPFinal::frmstudentCourse frmRegister(user);//registers the right student
+	frmRegister.ShowDialog();
+}
+private: System::Void viewCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	ICPFinal::frmCourses frmCourses;// no user passed, so it shows every course
+	frmCourses.ShowDialog();
+}
 };
 }

@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-
+#include "studentpage.h"
 
 namespace ICPFinal {
 
@@ -25,7 +25,7 @@ namespace ICPFinal {
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDt = gcnew DataTable();
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
-		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=ashesimis; CharSet=utf8mb4;";
+		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=academicmanagement; CharSet=utf8mb4;";
 
 
 		student(void)
@@ -205,7 +205,7 @@ namespace ICPFinal {
 			this->Controls->Add(this->txtUsername);
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
-			this->Enabled = false;
+			//this->Enabled = false;
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::Fixed3D;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"student";

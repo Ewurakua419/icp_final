@@ -9,7 +9,7 @@ using namespace System;
 using namespace System::Windows::Forms;
 
 int main(array<String^>^ args) {
-    Application::EnableVisualStyles;    // NOTE: as in the PDF; normally written EnableVisualStyles();
+    Application::EnableVisualStyles();    // NOTE: as in the PDF; normally written EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);
     ICPFinal::mainLogin login;
     login.ShowDialog();

@@ -10,5 +10,6 @@ public:
     int roleNum;
     User() {
         id = 0;
+        roleNum = 0;
     }
 };

@@ -26,7 +26,7 @@ namespace ICPFinal {
 		MySqlDataReader^ sqlDR;
 		DataTable^ sqlDt = gcnew DataTable();
 		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
-		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=s; CharSet=utf8mb4;";
+		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=academicmanagement; CharSet=utf8mb4; CharSet=utf8mb4;";
 
 		lecturer(void)
 		{

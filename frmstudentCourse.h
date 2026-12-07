@@ -188,6 +188,7 @@ namespace ICPFinal {
 			this->txtLevel->Name = L"txtLevel";
 			this->txtLevel->Size = System::Drawing::Size(302, 33);
 			this->txtLevel->TabIndex = 31;
+			this->txtLevel->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse::filter_Changed);
 			// 
 			// txtSemester
 			// 
@@ -205,6 +206,7 @@ namespace ICPFinal {
 			this->txtProgramme->Name = L"txtProgramme";
 			this->txtProgramme->Size = System::Drawing::Size(524, 33);
 			this->txtProgramme->TabIndex = 29;
+
 			// 
 			// label8
 			// 
@@ -214,6 +216,8 @@ namespace ICPFinal {
 			this->label8->Size = System::Drawing::Size(182, 25);
 			this->label8->TabIndex = 28;
 			this->label8->Text = L"Find Programme: ";
+			this->txtProgramme->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse::filter_Changed);
+			
 			// 
 			// label7
 			// 
@@ -400,6 +404,19 @@ namespace ICPFinal {
 			txtCourseCredit->Text = dataGridView1->Rows[e->RowIndex]->Cells[2]->Value->ToString();
 		}
 	}
+
+     private: System::Void filter_Changed(System::Object^ sender, System::EventArgs^ e) {
+			   if (txtProgramme->Text->Length > 0 && txtLevel->Text->Length > 0 && txtSemester->Text->Length > 0) {
+				   LoadProgrammeCourses();
+			   }
+		   }
+	private: System::Void dataGridView1_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
+		if (e->RowIndex >= 0) {
+			txtCourseCode->Text = dataGridView1->Rows[e->RowIndex]->Cells[0]->Value->ToString();
+			txtCourseTitle->Text = dataGridView1->Rows[e->RowIndex]->Cells[1]->Value->ToString();
+			txtCourseCredit->Text = dataGridView1->Rows[e->RowIndex]->Cells[2]->Value->ToString();
+		}
+	}
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ code = txtCourseCode->Text->Trim();
 	String^ semester = txtSemester->Text;
@@ -421,7 +438,7 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
 			// student, course and the active session are looked up in one go
-			sqlCmd->CommandText = "INSERT INTO course_registrations (student_id, course_id, session_id, semester) "
+			sqlCmd->CommandText = "INSERT INTO enrollments (student_id, course_id, session_id, semester) "
 				"SELECT students.id, courses.id, academic_sessions.id, @semester "
 				"FROM students, courses, academic_sessions "
 				"WHERE students.user_id = @id AND courses.course_code = @code "
