@@ -177,7 +177,7 @@ namespace ICPFinal {
 					"JOIN students ON students.id = enrollments.student_id "
 					"JOIN courses ON courses.id = enrollments.course_id "
 					"JOIN academic_sessions ON academic_sessions.id = enrollments.session_id "
-					"LEFT JOIN grades ON grades.enrollment_id = enrollments.id "
+					"LEFT JOIN grades ON grades.enrollment_id = enrollments.id AND grades.is_published = 1 "// only grades the admin has published
 					"LEFT JOIN grading_scale ON grading_scale.grade_letter = grades.grade_letter "
 					"WHERE students.user_id = @id "
 					"ORDER BY academic_sessions.start_date, enrollments.semester, courses.course_code";

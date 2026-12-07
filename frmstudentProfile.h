@@ -232,7 +232,8 @@ namespace ICPFinal {
 					   lblname->Text = sqlDR["first_name"]->ToString() + " " + sqlDR["last_name"]->ToString();
 					   lblYearofgrad->Text = sqlDR["expected_graduation_year"]->ToString();
 					   lblMajor->Text = sqlDR["programme_type"]->ToString() + " " + sqlDR["programme_name"]->ToString();// e.g. BSc Computer Science
-					   pboxProfile->ImageLocation = sqlDR["profile_picture"]->ToString();// path to the picture file
+					   pboxProfile->SizeMode = PictureBoxSizeMode::Zoom;// fit the whole picture in the box
+					   pboxProfile->ImageLocation = User::PicturePath(sqlDR["profile_picture"]->ToString());// full path to the picture file
 				   }
 				   else {
 					   MessageBox::Show("No student profile found for this user");
