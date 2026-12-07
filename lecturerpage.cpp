@@ -1,0 +1,2 @@
+#include "lecturerpage.h"
+
