@@ -188,7 +188,7 @@ private: System::Void picHOD_Click(System::Object^ sender, System::EventArgs^ e)
 			   sqlConn->Open();
 			   sqlCmd->Connection = sqlConn;
 			   sqlCmd->Parameters->Clear();
-			   sqlCmd->CommandText = "SELECT department.id, department.department_namedepartment.department_name, "
+			   sqlCmd->CommandText = "SELECT department.id,  department.department_name, "
 				   "CONCAT(IFNULL(hod.academic_title, ''), ' ', hod_user.first_name, ' ', hod_user.last_name) AS hod_name, "
 				   "hod_user.profile_picture AS hod_picture FROM lecturers "
 				   "JOIN department ON department.id = lecturers.department_id "
