@@ -142,6 +142,7 @@
     <ClCompile Include="frmReport.cpp" />
     <ClCompile Include="frmstudentCourse.cpp" />
     <ClCompile Include="frmstudentProfile.cpp" />
+    <ClCompile Include="frmTranscript.cpp" />
     <ClCompile Include="lecturer.cpp" />
     <ClCompile Include="lecturerpage.cpp" />
     <ClCompile Include="mainForm.cpp" />
@@ -163,12 +164,12 @@
     <ClInclude Include="frmGrade.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-	  <ClInclude Include="frmLecturers.h">
-		  <FileType>CppForm</FileType>
-	  </ClInclude>
-	  <ClInclude Include="frmOverallGrades.h">
-		  <FileType>CppForm</FileType>
-	  </ClInclude>
+    <ClInclude Include="frmLecturers.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmOverallGrades.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmProfile.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -176,6 +177,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmstudentProfile.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmTranscript.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="lecturer.h">
@@ -202,12 +206,12 @@
     <ClInclude Include="user.h" />
   </ItemGroup>
   <ItemGroup>
-	  <EmbeddedResource Include="frmLecturers.resx">
-		  <DependentUpon>frmLecturers.h</DependentUpon>
-	  </EmbeddedResource>
-	  <EmbeddedResource Include="frmOverallGrades.resx">
-		  <DependentUpon>frmOverallGrades.h</DependentUpon>
-	  </EmbeddedResource>
+    <EmbeddedResource Include="frmLecturers.resx">
+      <DependentUpon>frmLecturers.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmOverallGrades.resx">
+      <DependentUpon>frmOverallGrades.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmCourses.resx">
       <DependentUpon>frmCourses.h</DependentUpon>
     </EmbeddedResource>
@@ -225,6 +229,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmstudentProfile.resx">
       <DependentUpon>frmstudentProfile.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTranscript.resx">
+      <DependentUpon>frmTranscript.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="lecturer.resx">
       <DependentUpon>lecturer.h</DependentUpon>

@@ -284,6 +284,7 @@ namespace ICPFinal {
 			this->Controls->Add(this->label1);
 			this->Name = L"frmGrade";
 			this->Text = L"frmGrade";
+			this->Load += gcnew System::EventHandler(this, &frmGrade::frmGrade_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
@@ -537,6 +538,8 @@ private: System::Void btnFind_Click(System::Object^ sender, System::EventArgs^ e
 }
 private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
 	this->Close();
+}
+private: System::Void frmGrade_Load(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }

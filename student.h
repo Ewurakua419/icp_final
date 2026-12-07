@@ -1,7 +1,7 @@
 #pragma once
 #include "user.h"
 #include "studentpage.h"
-
+#include "mainLogin.h"
 namespace ICPFinal {
 
 	using namespace System;
@@ -205,7 +205,6 @@ namespace ICPFinal {
 			this->Controls->Add(this->txtUsername);
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
-			//this->Enabled = false;
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::Fixed3D;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"student";
@@ -222,6 +221,7 @@ namespace ICPFinal {
 	private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void btnback_Click(System::Object^ sender, System::EventArgs^ e) {
+	
 	this->Close();
 }
 private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^ e) {

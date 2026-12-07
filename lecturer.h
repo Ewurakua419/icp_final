@@ -1,6 +1,7 @@
 #pragma once
 #include "user.h"
 #include "lecturerpage.h"
+#include "mainLogin.h"
 
 namespace ICPFinal {
 
@@ -240,6 +241,7 @@ private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e)
 private: System::Void txtUsername_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void btnback_Click(System::Object^ sender, System::EventArgs^ e) {
+	
 	this->Close();
 }
 private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -299,6 +301,7 @@ private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^
 	}
 }
 private: System::Void pictureBox2_Click(System::Object^ sender, System::EventArgs^ e) {
+
 }
 };
 }
