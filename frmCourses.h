@@ -169,8 +169,8 @@ namespace ICPFinal {
 				// course_lecturers is the new table in sql/new_tables.sql, change if the sql changes
 				sqlCmd->CommandText = "SELECT DISTINCT courses.course_code AS 'Course Code', "
 					"courses.course_title AS 'Course Title', courses.course_credit AS 'Credits' FROM courses "
-					"JOIN course_lecturers ON course_lecturers.course_id = courses.id "
-					"JOIN lecturers ON lecturers.id = course_lecturers.lecturer_id "
+					"JOIN course_allocations ON course_allocations.course_id = courses.id "
+					"JOIN lecturers ON lecturers.id = course_allocations.lecturer_id "
 					"WHERE lecturers.user_id = @id ORDER BY courses.course_code";
 				sqlCmd->Parameters->AddWithValue("@id", user->id);
 				sqlDR = sqlCmd->ExecuteReader();

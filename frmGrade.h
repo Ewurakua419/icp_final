@@ -297,7 +297,6 @@ namespace ICPFinal {
 			sqlConn->Open();
 			sqlCmd->Connection = sqlConn;
 			sqlCmd->Parameters->Clear();
-			// CHANGED: course_lecturers -> course_allocations (new sql)
 			// course_allocations says which lecturer teaches which course
 			sqlCmd->CommandText = "SELECT DISTINCT courses.course_code FROM courses "
 				"JOIN course_allocations ON course_allocations.course_id = courses.id "
@@ -325,7 +324,6 @@ namespace ICPFinal {
 		try {
 			sqlConn->Open();
 			sqlCmd->Parameters->Clear();
-			// CHANGED: reads enrollments + grades instead of course_registrations
 			// LEFT JOIN so students with no grade yet still show, with an empty score
 			sqlCmd->CommandText = "SELECT students.index_number AS 'Index Number', "
 				"CONCAT(users.first_name, ' ', users.last_name) AS 'Name', "
@@ -353,7 +351,6 @@ namespace ICPFinal {
 		}
 	}
 
-	// CHANGED: LoadStudents fills txtStudent items, it no longer copies LoadGrades
 	// Loads the Student box (txtStudent) with the students enrolled in the picked course
 	// Each item is "index - name" so the lecturer sees the name and we still have the index number
 	void LoadStudents() {
@@ -371,7 +368,6 @@ namespace ICPFinal {
 			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
 			sqlDR = sqlCmd->ExecuteReader();
 			txtStudent->Items->Clear();
-			// CHANGED: sqlDT->Load(sqlDR) used to run first and left nothing to read
 			while (sqlDR->Read())// read straight from sqlDR, sqlDT->Load would use up the rows first
 			{
 				txtStudent->Items->Add(sqlDR["index_number"]->ToString() + " - " + sqlDR["full_name"]->ToString());
@@ -385,8 +381,6 @@ namespace ICPFinal {
 		}
 	}
 
-	// The Student box shows "index - name", so the index number is the part before " - "
-	// CHANGED: new helper, the Student box shows "index - name"
 	String^ GetIndexNumber() {
 		String^ text = txtStudent->Text;
 		if (text->Contains(" - ")) {
@@ -396,7 +390,6 @@ namespace ICPFinal {
 	}
 
 	// Checks the course, student and score boxes before Save or Update
-	// CHANGED: new helper, the checks Save and Update share
 	bool CheckInputs(double% score) {
 		bool isValid = true;
 		if (txtCourse->Text->Length == 0) {
@@ -414,7 +407,6 @@ namespace ICPFinal {
 		return isValid;
 	}
 
-	// CHANGED: Save now INSERTs into the new grades table (was INSERT ... SET ... WHERE, not valid sql)
 	// Save inserts a new grade for the student
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
@@ -456,7 +448,6 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 		}
 	}
 }
-	   // CHANGED: Update was missing a closing }, which broke every file after this one
 	   // Update changes a grade that was already saved
 private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
@@ -492,12 +483,10 @@ private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^
 		}
 	}
 }
-	   // CHANGED: was empty
 	   // Picking a course shows its students and grades in the grid
 private: System::Void txtDepartment_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
 	LoadGrades("");
 }
-	   // CHANGED: now just calls LoadStudents()
 	   // Load fills the Student box for the picked course
 private: System::Void btnload_Click(System::Object^ sender, System::EventArgs^ e) {
 	if (txtCourse->Text->Length == 0) {
@@ -507,7 +496,6 @@ private: System::Void btnload_Click(System::Object^ sender, System::EventArgs^ e
 		LoadStudents();
 	}
 }
-	   // CHANGED: deletes the row from grades instead of clearing columns
 	   // Delete removes the grade, the student stays enrolled in the course
 private: System::Void btnDelete_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ index = GetIndexNumber();

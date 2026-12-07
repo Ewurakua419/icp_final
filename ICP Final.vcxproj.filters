@@ -63,6 +63,12 @@
     <ClCompile Include="frmstudentCourse.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\student_forms\student_forms\frmLecturers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\student_forms\student_forms\frmOverallGrades.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="student.h">
@@ -107,7 +113,13 @@
     <ClInclude Include="frmstudentProfile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="frmstudentCourse.h">
+    <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmstudentCourse.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmOverallGrades.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmLecturers.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -96,7 +96,7 @@ namespace ICPFinal {
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 19.875F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->label1->Location = System::Drawing::Point(517, -52);
+			this->label1->Location = System::Drawing::Point(517, 34);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(182, 61);
 			this->label1->TabIndex = 10;
@@ -158,7 +158,7 @@ namespace ICPFinal {
 			this->panel1->Controls->Add(this->lblYearofgrad);
 			this->panel1->Location = System::Drawing::Point(639, 111);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(236, 10);
+			this->panel1->Size = System::Drawing::Size(500, 130);
 			this->panel1->TabIndex = 12;
 			// 
 			// profileLecturer
@@ -202,7 +202,8 @@ namespace ICPFinal {
 					lblname->Text = sqlDR["academic_title"]->ToString() + " " +
 						sqlDR["first_name"]->ToString() + " " + sqlDR["last_name"]->ToString();
 					lblYearofgrad->Text = sqlDR["department_name"]->ToString();
-					pboxProfile->ImageLocation = sqlDR["profile_picture"]->ToString();// path to the picture file
+					pboxProfile->SizeMode = PictureBoxSizeMode::Zoom;// fit the whole picture in the box
+					pboxProfile->ImageLocation = User::PicturePath(sqlDR["profile_picture"]->ToString());// full path to the picture file
 				}
 				else {
 					MessageBox::Show("No lecturer profile found for this user");

@@ -410,13 +410,7 @@ namespace ICPFinal {
 				   LoadProgrammeCourses();
 			   }
 		   }
-	private: System::Void dataGridView1_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
-		if (e->RowIndex >= 0) {
-			txtCourseCode->Text = dataGridView1->Rows[e->RowIndex]->Cells[0]->Value->ToString();
-			txtCourseTitle->Text = dataGridView1->Rows[e->RowIndex]->Cells[1]->Value->ToString();
-			txtCourseCredit->Text = dataGridView1->Rows[e->RowIndex]->Cells[2]->Value->ToString();
-		}
-	}
+	
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ code = txtCourseCode->Text->Trim();
 	String^ semester = txtSemester->Text;

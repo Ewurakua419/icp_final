@@ -3,6 +3,8 @@
 #include "frmstudentProfile.h"
 #include "frmstudentCourse.h"
 #include "frmCourses.h"
+#include "frmLecturers.h"
+#include "frmOverallGrades.h"
 
 namespace ICPFinal {
 
@@ -62,7 +64,7 @@ namespace ICPFinal {
 	private: System::Windows::Forms::ToolStripMenuItem^ registerCourseToolStripMenuItem;
 
 	private: System::Windows::Forms::ToolStripMenuItem^ overallGradesToolStripMenuItem;
-	private: System::Windows::Forms::ToolStripMenuItem^ perCourseToolStripMenuItem;
+
 	private: System::Windows::Forms::ToolStripMenuItem^ viewProfileToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ viewCourseToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ viewLecturersToolStripMenuItem;
@@ -86,15 +88,14 @@ namespace ICPFinal {
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(studentpage::typeid));
 			this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
 			this->profileToolStripMenuItem2 = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->viewProfileToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->coursesToolStripMenuItem1 = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->lecturersToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->gradesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->overallGradesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->perCourseToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->registerCourseToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->viewCourseToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->lecturersToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->viewLecturersToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->viewProfileToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->gradesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->overallGradesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -108,7 +109,7 @@ namespace ICPFinal {
 			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
-			this->menuStrip1->Size = System::Drawing::Size(1421, 40);
+			this->menuStrip1->Size = System::Drawing::Size(1421, 42);
 			this->menuStrip1->TabIndex = 4;
 			this->menuStrip1->Text = L"menuStrip1";
 			// 
@@ -116,8 +117,15 @@ namespace ICPFinal {
 			// 
 			this->profileToolStripMenuItem2->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewProfileToolStripMenuItem });
 			this->profileToolStripMenuItem2->Name = L"profileToolStripMenuItem2";
-			this->profileToolStripMenuItem2->Size = System::Drawing::Size(102, 36);
+			this->profileToolStripMenuItem2->Size = System::Drawing::Size(102, 38);
 			this->profileToolStripMenuItem2->Text = L"Profile";
+			// 
+			// viewProfileToolStripMenuItem
+			// 
+			this->viewProfileToolStripMenuItem->Name = L"viewProfileToolStripMenuItem";
+			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(273, 44);
+			this->viewProfileToolStripMenuItem->Text = L"View Profile";
+			this->viewProfileToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewProfileToolStripMenuItem_Click_1);
 			// 
 			// coursesToolStripMenuItem1
 			// 
@@ -126,62 +134,51 @@ namespace ICPFinal {
 					this->viewCourseToolStripMenuItem
 			});
 			this->coursesToolStripMenuItem1->Name = L"coursesToolStripMenuItem1";
-			this->coursesToolStripMenuItem1->Size = System::Drawing::Size(118, 36);
+			this->coursesToolStripMenuItem1->Size = System::Drawing::Size(118, 38);
 			this->coursesToolStripMenuItem1->Text = L"Courses";
-			// 
-			// lecturersToolStripMenuItem
-			// 
-			this->lecturersToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewLecturersToolStripMenuItem });
-			this->lecturersToolStripMenuItem->Name = L"lecturersToolStripMenuItem";
-			this->lecturersToolStripMenuItem->Size = System::Drawing::Size(130, 36);
-			this->lecturersToolStripMenuItem->Text = L"Lecturers";
-			// 
-			// gradesToolStripMenuItem
-			// 
-			this->gradesToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
-				this->overallGradesToolStripMenuItem,
-					this->perCourseToolStripMenuItem
-			});
-			this->gradesToolStripMenuItem->Name = L"gradesToolStripMenuItem";
-			this->gradesToolStripMenuItem->Size = System::Drawing::Size(107, 36);
-			this->gradesToolStripMenuItem->Text = L"Grades";
-			// 
-			// overallGradesToolStripMenuItem
-			// 
-			this->overallGradesToolStripMenuItem->Name = L"overallGradesToolStripMenuItem";
-			this->overallGradesToolStripMenuItem->Size = System::Drawing::Size(359, 44);
-			this->overallGradesToolStripMenuItem->Text = L"Overall grades";
-			// 
-			// perCourseToolStripMenuItem
-			// 
-			this->perCourseToolStripMenuItem->Name = L"perCourseToolStripMenuItem";
-			this->perCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
-			this->perCourseToolStripMenuItem->Text = L"Per course";
 			// 
 			// registerCourseToolStripMenuItem
 			// 
 			this->registerCourseToolStripMenuItem->Name = L"registerCourseToolStripMenuItem";
-			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(313, 44);
 			this->registerCourseToolStripMenuItem->Text = L"Register Course";
 			// 
 			// viewCourseToolStripMenuItem
 			// 
 			this->viewCourseToolStripMenuItem->Name = L"viewCourseToolStripMenuItem";
-			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(313, 44);
 			this->viewCourseToolStripMenuItem->Text = L"View Course";
 			this->viewCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewCourseToolStripMenuItem_Click);
+			// 
+			// lecturersToolStripMenuItem
+			// 
+			this->lecturersToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewLecturersToolStripMenuItem });
+			this->lecturersToolStripMenuItem->Name = L"lecturersToolStripMenuItem";
+			this->lecturersToolStripMenuItem->Size = System::Drawing::Size(130, 38);
+			this->lecturersToolStripMenuItem->Text = L"Lecturers";
 			// 
 			// viewLecturersToolStripMenuItem
 			// 
 			this->viewLecturersToolStripMenuItem->Name = L"viewLecturersToolStripMenuItem";
 			this->viewLecturersToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->viewLecturersToolStripMenuItem->Text = L"View Lecturers";
+			this->overallGradesToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::overallGradesToolStripMenuItem_Click);
+			this->viewLecturersToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewLecturersToolStripMenuItem_Click);
+			this->viewLecturersToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewLecturersToolStripMenuItem_Click);
 			// 
-			// viewProfileToolStripMenuItem
+			// gradesToolStripMenuItem
 			// 
-			this->viewProfileToolStripMenuItem->Name = L"viewProfileToolStripMenuItem";
-			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(359, 44);
-			this->viewProfileToolStripMenuItem->Text = L"View Profile";
+			this->gradesToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->overallGradesToolStripMenuItem });
+			this->gradesToolStripMenuItem->Name = L"gradesToolStripMenuItem";
+			this->gradesToolStripMenuItem->Size = System::Drawing::Size(107, 38);
+			this->gradesToolStripMenuItem->Text = L"Grades";
+			// 
+			// overallGradesToolStripMenuItem
+			// 
+			this->overallGradesToolStripMenuItem->Name = L"overallGradesToolStripMenuItem";
+			this->overallGradesToolStripMenuItem->Size = System::Drawing::Size(300, 44);
+			this->overallGradesToolStripMenuItem->Text = L"Overall grades";
+			this->overallGradesToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::overallGradesToolStripMenuItem_Click);
 			// 
 			// studentpage
 			// 
@@ -216,6 +213,18 @@ private: System::Void registerCourseToolStripMenuItem_Click(System::Object^ send
 private: System::Void viewCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	ICPFinal::frmCourses frmCourses;// no user passed, so it shows every course
 	frmCourses.ShowDialog();
+}
+private: System::Void viewProfileToolStripMenuItem_Click_1(System::Object^ sender, System::EventArgs^ e) {
+	ICPFinal::frmstudentProfile frmstudentProfile(user);//registers the right student
+	frmstudentProfile.ShowDialog();
+}
+private: System::Void viewLecturersToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	ICPFinal::frmLecturers frmLect(user);
+	frmLect.ShowDialog();
+}
+private: System::Void overallGradesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	ICPFinal::frmOverallGrades frmOverall(user);// pass the user so it shows this student's grades and GPA
+	frmOverall.ShowDialog();
 }
 };
 }

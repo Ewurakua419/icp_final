@@ -161,11 +161,11 @@ private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ 
 	else if (role == "Admin") {
 		user->roleNum = 3;
 	}
-	else {
+	
+	if (user->roleNum == 0) {
 		MessageBox::Show("Please select a role");
 	}
-
-	if (user->roleNum != 0) {
+	else {
 		this->Close();
 	}
 }

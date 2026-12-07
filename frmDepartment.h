@@ -188,8 +188,12 @@ private: System::Void picHOD_Click(System::Object^ sender, System::EventArgs^ e)
 			   sqlConn->Open();
 			   sqlCmd->Connection = sqlConn;
 			   sqlCmd->Parameters->Clear();
-			   sqlCmd->CommandText = "SELECT department.id, department.department_name FROM lecturers "
+			   sqlCmd->CommandText = "SELECT department.id, department.department_namedepartment.department_name, "
+				   "CONCAT(IFNULL(hod.academic_title, ''), ' ', hod_user.first_name, ' ', hod_user.last_name) AS hod_name, "
+				   "hod_user.profile_picture AS hod_picture FROM lecturers "
 				   "JOIN department ON department.id = lecturers.department_id "
+				   "LEFT JOIN lecturers AS hod ON hod.id = department.hod_lecturer_id "
+				   "LEFT JOIN users AS hod_user ON hod_user.id = hod.user_id "
 				   "WHERE lecturers.user_id = @id";
 			   sqlCmd->Parameters->AddWithValue("@id", user->id);
 			   sqlDR = sqlCmd->ExecuteReader();
@@ -197,13 +201,23 @@ private: System::Void picHOD_Click(System::Object^ sender, System::EventArgs^ e)
 			   if (sqlDR->Read()) {
 				   departmentId = Convert::ToInt32(sqlDR["id"]);
 				   this->Text = sqlDR["department_name"]->ToString();
+				   String^ hodName = sqlDR["hod_name"]->ToString()->Trim();
+				   if (hodName->Length == 0) {
+					   lblHOD->Text = "Not set";
+				   }
+				   else {
+					   lblHOD->Text = hodName;
+					   picHOD->SizeMode = PictureBoxSizeMode::Zoom;// fit the whole picture in the box
+					   picHOD->ImageLocation = User::PicturePath(sqlDR["hod_picture"]->ToString());
+				   }
+
 			   }
 			   else {
 				   MessageBox::Show("No department found for this lecturer");
 			   }
 
 			   // HOD is not in the sql yet, change when there is a head of department column
-			   lblHOD->Text = "Not set";
+			   //lblHOD->Text = "Not set";
 
 			   sqlDR->Close();
 			   sqlConn->Close();

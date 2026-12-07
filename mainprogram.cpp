@@ -15,8 +15,8 @@ int main(array<String^>^ args) {
     login.ShowDialog();
     //Application::Run(% frmlogin);
     User^ user = login.user;
-
-    if (user->id != 0) {
+    
+    if (user->roleNum != 0) {
 		if (user->roleNum == 1) {
 			ICPFinal::lecturer lecturerlogin(user);
 			Application::Run(% lecturerlogin);
