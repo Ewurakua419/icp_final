@@ -84,6 +84,7 @@ namespace ICPFinal {
 			this->label3->TabIndex = 13;
 			this->label3->Text = L"Welcome to Academic Management";
 			this->label3->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->label3->Click += gcnew System::EventHandler(this, &mainLogin::label3_Click);
 			// 
 			// label1
 			// 
@@ -171,6 +172,8 @@ private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ 
 }
 private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
 	this->Close();
+}
+private: System::Void label3_Click(System::Object^ sender, System::EventArgs^ e) {
 }
 };
 }
