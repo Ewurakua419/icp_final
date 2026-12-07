@@ -331,9 +331,9 @@ namespace ICPFinal {
 		frm.ShowDialog();
 	}
 
-	// Closing this window ends the admin session, so check first
+	// Closing this window signs the admin out and goes back to the login screen, so check first
 	private: System::Void frmMain_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
-		if (MessageBox::Show("Do you want to sign out and close the system?", "Exit",
+		if (MessageBox::Show("Do you want to sign out?", "Sign Out",
 			MessageBoxButtons::YesNo, MessageBoxIcon::Question) != System::Windows::Forms::DialogResult::Yes) {
 			e->Cancel = true;
 		}

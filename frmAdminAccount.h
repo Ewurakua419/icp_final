@@ -23,6 +23,8 @@ namespace ICPFinal {
 		int globalAdminID = 0;// admins.id of the admin picked from the grid or Find, 0 means none
 		int globalUserID = 0;// users.id of the same admin
 		bool globalIsActive = true;
+		String^ picturePath = AdminDb::DefaultPicture;// what goes in users.profile_picture
+		String^ newPictureFile = nullptr;// a picture picked with Upload Photo, copied over on Save / Update
 
 	public:
 		frmAdminAccount(void)
@@ -78,6 +80,10 @@ namespace ICPFinal {
 	private: System::Windows::Forms::DataGridView^ dataGridView1;
 	private: System::Windows::Forms::TextBox^ txtFind;
 	private: System::Windows::Forms::Button^ btnFind;
+	private: System::Windows::Forms::Label^ lblPicture;
+	private: System::Windows::Forms::PictureBox^ picProfile;
+	private: System::Windows::Forms::Button^ btnBrowsePic;
+	private: System::Windows::Forms::Button^ btnRemovePic;
 
 	private:
 		/// <summary>
@@ -122,8 +128,13 @@ namespace ICPFinal {
 			this->dataGridView1 = (gcnew System::Windows::Forms::DataGridView());
 			this->txtFind = (gcnew System::Windows::Forms::TextBox());
 			this->btnFind = (gcnew System::Windows::Forms::Button());
+			this->lblPicture = (gcnew System::Windows::Forms::Label());
+			this->picProfile = (gcnew System::Windows::Forms::PictureBox());
+			this->btnBrowsePic = (gcnew System::Windows::Forms::Button());
+			this->btnRemovePic = (gcnew System::Windows::Forms::Button());
 			this->panel1->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->BeginInit();
 			this->SuspendLayout();
 			//
 			// label1
@@ -131,7 +142,7 @@ namespace ICPFinal {
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.875F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->label1->Location = System::Drawing::Point(500, 20);
+			this->label1->Location = System::Drawing::Point(620, 20);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(339, 42);
 			this->label1->TabIndex = 0;
@@ -305,7 +316,7 @@ namespace ICPFinal {
 			//
 			// btnSave
 			//
-			this->btnSave->Location = System::Drawing::Point(260, 410);
+			this->btnSave->Location = System::Drawing::Point(380, 410);
 			this->btnSave->Name = L"btnSave";
 			this->btnSave->Size = System::Drawing::Size(116, 40);
 			this->btnSave->TabIndex = 20;
@@ -315,7 +326,7 @@ namespace ICPFinal {
 			//
 			// btnUpdate
 			//
-			this->btnUpdate->Location = System::Drawing::Point(400, 410);
+			this->btnUpdate->Location = System::Drawing::Point(520, 410);
 			this->btnUpdate->Name = L"btnUpdate";
 			this->btnUpdate->Size = System::Drawing::Size(116, 40);
 			this->btnUpdate->TabIndex = 21;
@@ -325,7 +336,7 @@ namespace ICPFinal {
 			//
 			// btnDeactivate
 			//
-			this->btnDeactivate->Location = System::Drawing::Point(540, 410);
+			this->btnDeactivate->Location = System::Drawing::Point(660, 410);
 			this->btnDeactivate->Name = L"btnDeactivate";
 			this->btnDeactivate->Size = System::Drawing::Size(160, 40);
 			this->btnDeactivate->TabIndex = 22;
@@ -335,7 +346,7 @@ namespace ICPFinal {
 			//
 			// btnClear
 			//
-			this->btnClear->Location = System::Drawing::Point(724, 410);
+			this->btnClear->Location = System::Drawing::Point(844, 410);
 			this->btnClear->Name = L"btnClear";
 			this->btnClear->Size = System::Drawing::Size(116, 40);
 			this->btnClear->TabIndex = 23;
@@ -345,7 +356,7 @@ namespace ICPFinal {
 			//
 			// btnCancel
 			//
-			this->btnCancel->Location = System::Drawing::Point(864, 410);
+			this->btnCancel->Location = System::Drawing::Point(984, 410);
 			this->btnCancel->Name = L"btnCancel";
 			this->btnCancel->Size = System::Drawing::Size(116, 40);
 			this->btnCancel->TabIndex = 24;
@@ -358,7 +369,7 @@ namespace ICPFinal {
 			this->panel1->Controls->Add(this->dataGridView1);
 			this->panel1->Location = System::Drawing::Point(60, 480);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(1220, 400);
+			this->panel1->Size = System::Drawing::Size(1460, 400);
 			this->panel1->TabIndex = 25;
 			//
 			// dataGridView1
@@ -378,14 +389,14 @@ namespace ICPFinal {
 			this->dataGridView1->RowHeadersWidth = 50;
 			this->dataGridView1->RowTemplate->Height = 33;
 			this->dataGridView1->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dataGridView1->Size = System::Drawing::Size(1180, 360);
+			this->dataGridView1->Size = System::Drawing::Size(1420, 360);
 			this->dataGridView1->TabIndex = 0;
 			this->dataGridView1->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmAdminAccount::dataGridView1_CellClick);
 			//
 			// label11
 			//
 			this->label11->AutoSize = true;
-			this->label11->Location = System::Drawing::Point(300, 914);
+			this->label11->Location = System::Drawing::Point(420, 914);
 			this->label11->Name = L"label11";
 			this->label11->Size = System::Drawing::Size(130, 25);
 			this->label11->TabIndex = 26;
@@ -393,14 +404,14 @@ namespace ICPFinal {
 			//
 			// txtFind
 			//
-			this->txtFind->Location = System::Drawing::Point(500, 910);
+			this->txtFind->Location = System::Drawing::Point(620, 910);
 			this->txtFind->Name = L"txtFind";
 			this->txtFind->Size = System::Drawing::Size(320, 31);
 			this->txtFind->TabIndex = 27;
 			//
 			// btnFind
 			//
-			this->btnFind->Location = System::Drawing::Point(850, 906);
+			this->btnFind->Location = System::Drawing::Point(970, 906);
 			this->btnFind->Name = L"btnFind";
 			this->btnFind->Size = System::Drawing::Size(116, 40);
 			this->btnFind->TabIndex = 28;
@@ -408,13 +419,57 @@ namespace ICPFinal {
 			this->btnFind->UseVisualStyleBackColor = true;
 			this->btnFind->Click += gcnew System::EventHandler(this, &frmAdminAccount::btnFind_Click);
 			//
+			// lblPicture
+			//
+			this->lblPicture->AutoSize = true;
+			this->lblPicture->Location = System::Drawing::Point(1320, 64);
+			this->lblPicture->Name = L"lblPicture";
+			this->lblPicture->Size = System::Drawing::Size(146, 25);
+			this->lblPicture->TabIndex = 29;
+			this->lblPicture->Text = L"Profile Picture";
+			//
+			// picProfile
+			//
+			this->picProfile->BackColor = System::Drawing::Color::White;
+			this->picProfile->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->picProfile->Location = System::Drawing::Point(1320, 96);
+			this->picProfile->Name = L"picProfile";
+			this->picProfile->Size = System::Drawing::Size(200, 220);
+			this->picProfile->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->picProfile->TabIndex = 30;
+			this->picProfile->TabStop = false;
+			//
+			// btnBrowsePic
+			//
+			this->btnBrowsePic->Location = System::Drawing::Point(1320, 330);
+			this->btnBrowsePic->Name = L"btnBrowsePic";
+			this->btnBrowsePic->Size = System::Drawing::Size(200, 40);
+			this->btnBrowsePic->TabIndex = 31;
+			this->btnBrowsePic->Text = L"Upload Photo...";
+			this->btnBrowsePic->UseVisualStyleBackColor = true;
+			this->btnBrowsePic->Click += gcnew System::EventHandler(this, &frmAdminAccount::btnBrowsePic_Click);
+			//
+			// btnRemovePic
+			//
+			this->btnRemovePic->Location = System::Drawing::Point(1320, 380);
+			this->btnRemovePic->Name = L"btnRemovePic";
+			this->btnRemovePic->Size = System::Drawing::Size(200, 40);
+			this->btnRemovePic->TabIndex = 32;
+			this->btnRemovePic->Text = L"Remove Photo";
+			this->btnRemovePic->UseVisualStyleBackColor = true;
+			this->btnRemovePic->Click += gcnew System::EventHandler(this, &frmAdminAccount::btnRemovePic_Click);
+			//
 			// frmAdminAccount
 			//
 			this->AcceptButton = this->btnFind;
 			this->AutoScaleDimensions = System::Drawing::SizeF(12, 25);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::SystemColors::ScrollBar;
-			this->ClientSize = System::Drawing::Size(1340, 980);
+			this->ClientSize = System::Drawing::Size(1580, 980);
+			this->Controls->Add(this->btnRemovePic);
+			this->Controls->Add(this->btnBrowsePic);
+			this->Controls->Add(this->picProfile);
+			this->Controls->Add(this->lblPicture);
 			this->Controls->Add(this->btnFind);
 			this->Controls->Add(this->txtFind);
 			this->Controls->Add(this->label11);
@@ -451,6 +506,7 @@ namespace ICPFinal {
 			this->Text = L"Admin Accounts";
 			this->panel1->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -484,7 +540,8 @@ namespace ICPFinal {
 			try {
 				DataTable^ dt = AdminDb::Query(
 					"SELECT a.user_id, a.staff_id, a.office_title, u.first_name, u.last_name, "
-					"IFNULL(u.other_names, '') AS other_names, u.email, IFNULL(u.phone, '') AS phone, u.is_active "
+					"IFNULL(u.other_names, '') AS other_names, u.email, IFNULL(u.phone, '') AS phone, u.is_active, "
+					"IFNULL(u.profile_picture, '') AS profile_picture "
 					"FROM admins a JOIN users u ON u.id = a.user_id WHERE a.id = @id", "@id", adminID);
 				if (dt->Rows->Count == 0) {
 					MessageBox::Show("That admin does not exist", "Data Entry Error", MessageBoxButtons::OK, MessageBoxIcon::Warning);
@@ -502,6 +559,12 @@ namespace ICPFinal {
 				txtStaffId->Text = row["staff_id"]->ToString();
 				cmbOffice->Text = row["office_title"]->ToString();
 				txtPassword->Text = "";
+				picturePath = row["profile_picture"]->ToString();
+				if (picturePath->Length == 0) {
+					picturePath = AdminDb::DefaultPicture;
+				}
+				newPictureFile = nullptr;
+				AdminDb::ShowPicture(picProfile, picturePath);
 				ShowStatus();
 			}
 			catch (Exception^ ex) {
@@ -537,7 +600,20 @@ namespace ICPFinal {
 			cmbOffice->Text = "";
 			txtPassword->Text = "";
 			txtFind->Text = "";
+			picturePath = AdminDb::DefaultPicture;
+			newPictureFile = nullptr;
+			AdminDb::ShowPicture(picProfile, picturePath);
 			ShowStatus();
+		}
+
+		// Copies a newly picked photo into uploads/avatars and returns the path to save in users.profile_picture
+		String^ PictureToSave()
+		{
+			if (newPictureFile != nullptr) {
+				picturePath = AdminDb::SavePicture(newPictureFile);
+				newPictureFile = nullptr;// copied, so a retry after an error doesn't copy it again
+			}
+			return picturePath;
 		}
 
 		// Checks the boxes before Save or Update. The password is only required for a new admin.
@@ -582,15 +658,17 @@ namespace ICPFinal {
 		MySqlConnection^ conn = gcnew MySqlConnection(AdminDb::ConnectionStr);
 		MySqlTransaction^ trans = nullptr;
 		try {
+			String^ picture = PictureToSave();
 			conn->Open();
 			trans = conn->BeginTransaction();
 			long long userID = AdminDb::ExecuteIn(conn, trans,
-				"INSERT INTO users (first_name, last_name, other_names, email, phone, password_hash, role, is_active) "
-				"VALUES (@first, @last, @other, @email, @phone, @password, 'admin', 1)",
+				"INSERT INTO users (first_name, last_name, other_names, email, phone, password_hash, role, is_active, profile_picture) "
+				"VALUES (@first, @last, @other, @email, @phone, @password, 'admin', 1, @picture)",
 				"@first", txtFirstName->Text->Trim(), "@last", txtLastName->Text->Trim(),
 				"@other", AdminDb::NullIfEmpty(txtOtherNames->Text), "@email", txtEmail->Text->Trim(),
 				"@phone", AdminDb::NullIfEmpty(txtPhone->Text),
-				"@password", txtPassword->Text);// plain text, the same as the sign in forms check
+				"@password", txtPassword->Text,// plain text, the same as the sign in forms check
+				"@picture", picture);
 			AdminDb::ExecuteIn(conn, trans,
 				"INSERT INTO admins (user_id, staff_id, office_title) VALUES (@user, @staff, @office)",
 				"@user", userID, "@staff", txtStaffId->Text->Trim(), "@office", cmbOffice->Text->Trim());
@@ -620,14 +698,15 @@ namespace ICPFinal {
 		MySqlConnection^ conn = gcnew MySqlConnection(AdminDb::ConnectionStr);
 		MySqlTransaction^ trans = nullptr;
 		try {
+			String^ picture = PictureToSave();
 			conn->Open();
 			trans = conn->BeginTransaction();
 			AdminDb::ExecuteIn(conn, trans,
-				"UPDATE users SET first_name = @first, last_name = @last, other_names = @other, email = @email, phone = @phone "
-				"WHERE id = @user",
+				"UPDATE users SET first_name = @first, last_name = @last, other_names = @other, email = @email, phone = @phone, "
+				"profile_picture = @picture WHERE id = @user",
 				"@first", txtFirstName->Text->Trim(), "@last", txtLastName->Text->Trim(),
 				"@other", AdminDb::NullIfEmpty(txtOtherNames->Text), "@email", txtEmail->Text->Trim(),
-				"@phone", AdminDb::NullIfEmpty(txtPhone->Text), "@user", globalUserID);
+				"@phone", AdminDb::NullIfEmpty(txtPhone->Text), "@picture", picture, "@user", globalUserID);
 			if (txtPassword->Text->Length > 0) {
 				AdminDb::ExecuteIn(conn, trans, "UPDATE users SET password_hash = @password WHERE id = @user",
 					"@password", txtPassword->Text, "@user", globalUserID);
@@ -696,6 +775,20 @@ namespace ICPFinal {
 			return;// header row
 		}
 		LoadRecord(Convert::ToInt32(dataGridView1->Rows[e->RowIndex]->Cells["ID"]->Value));
+	}
+	// Shows the chosen photo straight away. It is only copied into uploads/avatars on Save / Update.
+	private: System::Void btnBrowsePic_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ file = AdminDb::BrowsePicture();
+		if (file != nullptr) {
+			newPictureFile = file;
+			picProfile->ImageLocation = file;
+		}
+	}
+	// Goes back to the default picture (saved on Save / Update)
+	private: System::Void btnRemovePic_Click(System::Object^ sender, System::EventArgs^ e) {
+		newPictureFile = nullptr;
+		picturePath = AdminDb::DefaultPicture;
+		AdminDb::ShowPicture(picProfile, picturePath);
 	}
 	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();

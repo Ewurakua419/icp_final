@@ -2,6 +2,7 @@
 // adminDb.h
 // Shared database code for the admin forms, so each form doesn't repeat the
 // connection string and the open / run / close steps.
+#include "user.h"
 
 namespace ICPFinal {
 
@@ -198,6 +199,40 @@ namespace ICPFinal {
 				return nullptr;
 			}
 			return id;
+		}
+
+		// ---------- Profile pictures ----------
+		// users.profile_picture holds a path relative to the program's folder (where the .exe is),
+		// e.g. uploads/avatars/default.png. User::PicturePath turns it into the full path.
+		literal String^ DefaultPicture = "uploads/avatars/default.png";
+
+		// Shows a saved picture path in a picture box. A missing file just leaves the box empty.
+		static void ShowPicture(PictureBox^ box, String^ path)
+		{
+			box->ImageLocation = User::PicturePath(path);
+		}
+
+		// Lets the admin choose a picture file. Returns nullptr if they cancel.
+		static String^ BrowsePicture()
+		{
+			OpenFileDialog^ dlg = gcnew OpenFileDialog();
+			dlg->Title = "Choose a profile picture";
+			dlg->Filter = "Image files (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif";
+			if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+				return dlg->FileName;
+			}
+			return nullptr;
+		}
+
+		// Copies the chosen picture into uploads/avatars next to the program, under a new
+		// name so two people never overwrite each other, and returns the path to save.
+		static String^ SavePicture(String^ sourceFile)
+		{
+			String^ folder = IO::Path::Combine(Application::StartupPath, "uploads", "avatars");
+			IO::Directory::CreateDirectory(folder);// does nothing if it is already there
+			String^ fileName = "avatar_" + Guid::NewGuid().ToString("N") + IO::Path::GetExtension(sourceFile)->ToLower();
+			IO::File::Copy(sourceFile, IO::Path::Combine(folder, fileName));
+			return "uploads/avatars/" + fileName;
 		}
 
 		// Plain messages for the MySQL errors users will actually hit
