@@ -124,7 +124,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\..\Program Files (x86)\MySQL\MySQL Connector NET 26.10\MySql.Data.dll</HintPath>
+      <HintPath>..\..\..\Downloads\Libraries\v461\mysql.data.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -133,10 +133,22 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="admin.cpp" />
+    <ClCompile Include="frmAdminAccount.cpp" />
+    <ClCompile Include="frmAdminAllocate.cpp" />
+    <ClCompile Include="frmAdminClearance.cpp" />
+    <ClCompile Include="frmAdminCourse.cpp" />
+    <ClCompile Include="frmAdminDepartment.cpp" />
+    <ClCompile Include="frmAdminFaculty.cpp" />
+    <ClCompile Include="frmAdminProgramme.cpp" />
+    <ClCompile Include="frmAdminPublish.cpp" />
+    <ClCompile Include="frmAdminSession.cpp" />
+    <ClCompile Include="frmAdminStudent.cpp" />
     <ClCompile Include="frmCourses.cpp" />
     <ClCompile Include="frmDepartment.cpp" />
     <ClCompile Include="frmGrade.cpp" />
     <ClCompile Include="frmLecturers.cpp" />
+    <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="frmOverallGrades.cpp" />
     <ClCompile Include="frmProfile.cpp" />
     <ClCompile Include="frmReport.cpp" />
@@ -155,6 +167,40 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmstudentCourse.h" />
+    <ClInclude Include="admin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="adminDb.h" />
+    <ClInclude Include="frmAdminAccount.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminAllocate.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminClearance.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminCourse.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminDepartment.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminFaculty.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminProgramme.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminPublish.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminSession.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmAdminStudent.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -165,6 +211,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmLecturers.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmMain.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmOverallGrades.h">
@@ -206,8 +255,44 @@
     <ClInclude Include="user.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="admin.resx">
+      <DependentUpon>admin.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminAccount.resx">
+      <DependentUpon>frmAdminAccount.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminAllocate.resx">
+      <DependentUpon>frmAdminAllocate.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminClearance.resx">
+      <DependentUpon>frmAdminClearance.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminCourse.resx">
+      <DependentUpon>frmAdminCourse.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminDepartment.resx">
+      <DependentUpon>frmAdminDepartment.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminFaculty.resx">
+      <DependentUpon>frmAdminFaculty.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminProgramme.resx">
+      <DependentUpon>frmAdminProgramme.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminPublish.resx">
+      <DependentUpon>frmAdminPublish.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminSession.resx">
+      <DependentUpon>frmAdminSession.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAdminStudent.resx">
+      <DependentUpon>frmAdminStudent.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmLecturers.resx">
       <DependentUpon>frmLecturers.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmOverallGrades.resx">
       <DependentUpon>frmOverallGrades.h</DependentUpon>
@@ -238,6 +323,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="lecturerpage.resx">
       <DependentUpon>lecturerpage.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="mainForm.resx">
+      <DependentUpon>mainForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="mainLogin.resx">
       <DependentUpon>mainLogin.h</DependentUpon>
