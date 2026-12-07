@@ -154,6 +154,7 @@
     <ClCompile Include="frmReport.cpp" />
     <ClCompile Include="frmstudentCourse.cpp" />
     <ClCompile Include="frmstudentProfile.cpp" />
+    <ClCompile Include="frmTranscript.cpp" />
     <ClCompile Include="lecturer.cpp" />
     <ClCompile Include="lecturerpage.cpp" />
     <ClCompile Include="mainForm.cpp" />
@@ -225,6 +226,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmstudentProfile.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmTranscript.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="lecturer.h">
@@ -310,6 +314,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmstudentProfile.resx">
       <DependentUpon>frmstudentProfile.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmTranscript.resx">
+      <DependentUpon>frmTranscript.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="lecturer.resx">
       <DependentUpon>lecturer.h</DependentUpon>

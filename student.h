@@ -1,7 +1,7 @@
 #pragma once
 #include "user.h"
 #include "studentpage.h"
-
+#include "mainLogin.h"
 namespace ICPFinal {
 
 	using namespace System;
@@ -221,6 +221,7 @@ namespace ICPFinal {
 	private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
 private: System::Void btnback_Click(System::Object^ sender, System::EventArgs^ e) {
+	
 	this->Close();
 }
 private: System::Void btnsubmit_Click(System::Object^ sender, System::EventArgs^ e) {
