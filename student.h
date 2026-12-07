@@ -1,5 +1,5 @@
 #pragma once
-
+#include "user.h"
 namespace ICPFinal {
 
 	using namespace System;
@@ -8,6 +8,8 @@ namespace ICPFinal {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
+
 
 	/// <summary>
 	/// Summary for student
@@ -15,6 +17,15 @@ namespace ICPFinal {
 	public ref class student : public System::Windows::Forms::Form
 	{
 	public:
+		User^ user = gcnew User();
+		MySqlConnection^ sqlConn = gcnew MySqlConnection();
+		MySqlCommand^ sqlCmd = gcnew MySqlCommand();
+		MySqlDataReader^ sqlDR;
+		DataTable^ sqlDt = gcnew DataTable();
+		MySqlDataAdapter^ sqlDA = gcnew MySqlDataAdapter();
+		String^ ConnectionStr = "datasource = localhost; port=3306;uid=root; pwd=""; database=ashesimis; CharSet=utf8mb4;";
+
+
 		student(void)
 		{
 			InitializeComponent();

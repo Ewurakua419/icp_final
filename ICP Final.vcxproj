@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -133,28 +133,104 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="frmCourses.cpp" />
+    <ClCompile Include="frmDepartment.cpp" />
+    <ClCompile Include="frmGrade.cpp" />
+    <ClCompile Include="frmProfile.cpp" />
+    <ClCompile Include="frmReport.cpp" />
+    <ClCompile Include="frmstudentCourse.cpp" />
+    <ClCompile Include="frmstudentProfile.cpp" />
     <ClCompile Include="lecturer.cpp" />
+    <ClCompile Include="lecturerpage.cpp" />
     <ClCompile Include="mainForm.cpp" />
+    <ClCompile Include="mainLogin.cpp" />
+    <ClCompile Include="mainprogram.cpp" />
     <ClCompile Include="MyForm.cpp" />
+    <ClCompile Include="profileLecturer.cpp" />
     <ClCompile Include="student.cpp" />
+    <ClCompile Include="studentpage.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="frmCourses.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmDepartment.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmGrade.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmProfile.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmReport.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmstudentCourse.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmstudentProfile.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="lecturer.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="lecturerpage.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="mainForm.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="mainLogin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="profileLecturer.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="student.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="studentpage.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="user.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmCourses.resx">
+      <DependentUpon>frmCourses.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDepartment.resx">
+      <DependentUpon>frmDepartment.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGrade.resx">
+      <DependentUpon>frmGrade.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmProfile.resx">
+      <DependentUpon>frmProfile.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmReport.resx">
+      <DependentUpon>frmReport.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmstudentCourse.resx">
+      <DependentUpon>frmstudentCourse.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="lecturer.resx">
       <DependentUpon>lecturer.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="lecturerpage.resx">
+      <DependentUpon>lecturerpage.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="mainLogin.resx">
+      <DependentUpon>mainLogin.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="profileLecturer.resx">
+      <DependentUpon>profileLecturer.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="student.resx">
       <DependentUpon>student.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="studentpage.resx">
+      <DependentUpon>studentpage.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
