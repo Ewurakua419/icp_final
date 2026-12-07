@@ -23,7 +23,8 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
-
+x64/
+*.cache
 # Visual Studio cache/options directory
 .vs/
 

@@ -116,7 +116,7 @@ namespace ICPFinal {
 			// viewCoursesToolStripMenuItem
 			// 
 			this->viewCoursesToolStripMenuItem->Name = L"viewCoursesToolStripMenuItem";
-			this->viewCoursesToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewCoursesToolStripMenuItem->Size = System::Drawing::Size(296, 44);
 			this->viewCoursesToolStripMenuItem->Text = L"View  Courses";
 			this->viewCoursesToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::viewCoursesToolStripMenuItem_Click);
 			// 
@@ -133,14 +133,14 @@ namespace ICPFinal {
 			// addGradeToolStripMenuItem
 			// 
 			this->addGradeToolStripMenuItem->Name = L"addGradeToolStripMenuItem";
-			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(321, 44);
 			this->addGradeToolStripMenuItem->Text = L"Add Grade";
 			this->addGradeToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::addGradeToolStripMenuItem_Click);
 			// 
 			// generateReportToolStripMenuItem
 			// 
 			this->generateReportToolStripMenuItem->Name = L"generateReportToolStripMenuItem";
-			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(321, 44);
 			this->generateReportToolStripMenuItem->Text = L"Generate Report";
 			this->generateReportToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::generateReportToolStripMenuItem_Click);
 			// 
@@ -168,7 +168,7 @@ namespace ICPFinal {
 			// viewProfileToolStripMenuItem
 			// 
 			this->viewProfileToolStripMenuItem->Name = L"viewProfileToolStripMenuItem";
-			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(273, 44);
 			this->viewProfileToolStripMenuItem->Text = L"View Profile";
 			this->viewProfileToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::viewProfileToolStripMenuItem_Click);
 			// 
