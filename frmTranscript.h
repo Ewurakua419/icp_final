@@ -234,7 +234,9 @@ namespace ICPFinal {
 
 		void LoadTranscript() {
 			try {
+				sqlConn->ConnectionString = ConnectionStr;
 				sqlConn->Open();
+				sqlCmd->Connection = sqlConn;
 				sqlCmd->Parameters->Clear();
 				sqlCmd->CommandText = "SELECT courses.course_code AS 'Course Code', courses.course_title AS 'Course Title', "
 					"academic_sessions.session_name AS 'Session', enrollments.semester AS 'Semester', "
