@@ -37,11 +37,11 @@ Demo data for a **local** copy of the `academicmanagement` database.
 ## Logins
 
 ### Admin accounts
-| # | Name | Username (email) | Password | Staff ID | Office |
-|---|---|---|---|---|---|
-| 1 | Adwoa Sarpong | adwoa.sarpong.admin@example.edu | `Admin@Demo01` | ADM001 | System Admin |
-| 2 | Nana Frimpong | nana.frimpong.admin@example.edu | `Admin@Demo02` | ADM002 | Academic Registrar |
-| 3 | Esi Quaye | esi.quaye.admin@example.edu | `Admin@Demo03` | ADM003 | Exams Officer |
+| # | Name | Username (email) | Password |
+|---|---|---|---|
+| 1 | Adwoa Sarpong | adwoa.sarpong.admin@example.edu | `Admin@Demo01` |
+| 2 | Nana Frimpong | nana.frimpong.admin@example.edu | `Admin@Demo02` |
+| 3 | Esi Quaye | esi.quaye.admin@example.edu | `Admin@Demo03` |
 
 ### Lecturers
 | Name | Username (email) | Password |
