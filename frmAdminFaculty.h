@@ -1,6 +1,7 @@
 #pragma once
 #include "user.h"
 #include "adminDb.h"
+#include "AdminUser.h" // CHANGED: added to use the new child class
 
 namespace ICPFinal {
 
@@ -820,7 +821,14 @@ namespace ICPFinal {
 			return;
 		}
 		try {
-			AdminDb::Execute("UPDATE users SET is_active = @active WHERE id = @user", "@active", activate ? 1 : 0, "@user", globalUserID);
+			// CHANGED: deactivating now uses the Admin method; reactivating is unchanged
+			if (activate) {
+				AdminDb::Execute("UPDATE users SET is_active = @active WHERE id = @user", "@active", activate ? 1 : 0, "@user", globalUserID);
+			}
+			else {
+				Admin^ a = safe_cast<Admin^>(user);
+				a->delFaculty(globalUserID);
+			}
 			MessageBox::Show(name + (activate ? " has been reactivated" : " has been deactivated"));
 			LoadRecord(globalLecturerID);
 			LoadData(txtFind->Text->Trim());

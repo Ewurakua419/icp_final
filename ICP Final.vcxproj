@@ -171,6 +171,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="adminDb.h" />
+    <ClInclude Include="AdminUser.h" />
+    <ClInclude Include="FacultyUser.h" />
+    <ClInclude Include="StudentUser.h" />
     <ClInclude Include="frmAdminAccount.h">
       <FileType>CppForm</FileType>
     </ClInclude>

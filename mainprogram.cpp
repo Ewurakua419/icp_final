@@ -5,6 +5,9 @@
 #include "mainLogin.h"
 #include "lecturerpage.h"
 #include "admin.h"
+#include "StudentUser.h"
+#include "AdminUser.h"
+#include "FacultyUser.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
@@ -18,15 +21,18 @@ int main(array<String^>^ args) {
         login.ShowDialog();
         User^ user = login.user;
         if (user->roleNum == 1) {
-            ICPFinal::lecturer lecturerlogin(user);
+            Faculty^ f = gcnew Faculty();
+            ICPFinal::lecturer lecturerlogin(f);
             lecturerlogin.ShowDialog();
         }
         else if (user->roleNum == 2) {
-            ICPFinal::student studentlogin(user);
+            Student^ s = gcnew Student();
+            ICPFinal::student studentlogin(s);
             studentlogin.ShowDialog();
         }
         else if (user->roleNum == 3) {
-            ICPFinal::admin adminlogin(user);
+            Admin^ a = gcnew Admin();
+            ICPFinal::admin adminlogin(a);
             adminlogin.ShowDialog();
         }
         else {

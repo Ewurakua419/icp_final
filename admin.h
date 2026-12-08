@@ -1,5 +1,6 @@
 #pragma once
 #include "user.h"
+#include "AdminUser.h" // CHANGED: added to use the new child class
 #include "frmMain.h"
 
 namespace ICPFinal {
@@ -33,7 +34,8 @@ namespace ICPFinal {
 		admin(User^ u)
 		{
 			InitializeComponent();
-			user = u;
+			// CHANGED: was 'user = u;'. Sign-in now fills an Admin object, which is passed on to the next pages
+			user = gcnew Admin();
 		}
 
 	protected:

@@ -1,5 +1,6 @@
 #pragma once
 #include "user.h"
+#include "StudentUser.h" // CHANGED: added to use the new child class
 #include "frmstudentProfile.h"
 #include "frmstudentCourse.h"
 #include "frmCourses.h"
@@ -218,8 +219,9 @@ namespace ICPFinal {
 		frmProf.ShowDialog();
 	}
 private: System::Void registerCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmstudentCourse frmRegister(user);//registers the right student
-	frmRegister.ShowDialog();
+	// CHANGED: the Student method now opens frmstudentCourse
+	Student^ s = safe_cast<Student^>(user);
+	s->enrollCourse();
 }
 private: System::Void viewCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	ICPFinal::frmCourses frmCourses;// no user passed, so it shows every course
@@ -234,8 +236,9 @@ private: System::Void viewLecturersToolStripMenuItem_Click(System::Object^ sende
 	frmLect.ShowDialog();
 }
 private: System::Void overallGradesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmOverallGrades frmOverall(user);// pass the user so it shows this student's grades and GPA
-	frmOverall.ShowDialog();
+	// CHANGED: the Student method now opens frmOverallGrades
+	Student^ s = safe_cast<Student^>(user);
+	s->viewGrades();
 }
 private: System::Void generateTranscriptToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	ICPFinal::frmTranscript frmTranscript(user);
