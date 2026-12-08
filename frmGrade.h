@@ -1,5 +1,6 @@
 #pragma once
 #include "user.h"
+#include "FacultyUser.h" // CHANGED: added to use the Faculty class
 
 namespace ICPFinal {
 
@@ -390,6 +391,24 @@ namespace ICPFinal {
 		return text->Trim();
 	}
 
+	// CHANGED: added. addGrade and updateGrade need an enrollment ID, so look it up
+	// from the picked student and course, among this lecturer's allocations. 0 = none.
+	int FindEnrollment(bool graded) {
+		Object^ result = AdminDb::Scalar(
+			"SELECT e.id FROM enrollments e "
+			"JOIN students s ON s.id = e.student_id "
+			"JOIN courses c ON c.id = e.course_id "
+			"JOIN academic_sessions a ON a.id = e.session_id "
+			"JOIN course_allocations ca ON ca.course_id = e.course_id AND ca.session_id = e.session_id "
+			"AND ca.semester = e.semester "
+			"JOIN lecturers l ON l.id = ca.lecturer_id "
+			"LEFT JOIN grades g ON g.enrollment_id = e.id "
+			"WHERE s.index_number = @index AND c.course_code = @code AND l.user_id = @user "
+			"ORDER BY (g.id IS NOT NULL) = @graded DESC, a.start_date DESC, e.semester DESC LIMIT 1",
+			"@index", GetIndexNumber(), "@code", txtCourse->Text, "@user", user->id, "@graded", graded ? 1 : 0);
+		return result == nullptr ? 0 : Convert::ToInt32(result);
+	}
+
 	// Checks the course, student and score boxes before Save or Update
 	bool CheckInputs(double% score) {
 		bool isValid = true;
@@ -412,40 +431,20 @@ namespace ICPFinal {
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// Data is valid, now insert the grade
+		// CHANGED: the query that was here now lives in Faculty::addGrade
 		try {
-			sqlConn->Open();
-			sqlCmd->Parameters->Clear();
-			// enrollment id comes from the student and course, the letter comes from grading_scale
-			sqlCmd->CommandText = "INSERT INTO grades (enrollment_id, score, grade_letter) "
-				"SELECT enrollments.id, @score, "
-				"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
-				"FROM enrollments "
-				"JOIN students ON students.id = enrollments.student_id "
-				"JOIN courses ON courses.id = enrollments.course_id "
-				"WHERE students.index_number = @index AND courses.course_code = @code LIMIT 1";
-			sqlCmd->Parameters->AddWithValue("@score", score);
-			sqlCmd->Parameters->AddWithValue("@index", GetIndexNumber());
-			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
-			int rows = sqlCmd->ExecuteNonQuery();
-			sqlConn->Close();
-
-			if (rows == 0) {
-				MessageBox::Show("This student is not enrolled in " + txtCourse->Text);// no enrollment to grade
+			int enrollment = FindEnrollment(false);
+			if (enrollment == 0) {
+				MessageBox::Show("This student is not enrolled in one of your allocations for " + txtCourse->Text);
+				return;
 			}
-			else {
-				MessageBox::Show("Grade saved");
-				LoadGrades("");
-			}
+			Faculty^ f = safe_cast<Faculty^>(user);
+			f->addGrade(enrollment, score);
+			MessageBox::Show("Grade saved");
+			LoadGrades("");
 		}
-		catch (MySqlException^ ex) {
-			if (ex->Number == 1062) {
-				MessageBox::Show("This student already has a grade, use Update to change it");// 1062 is MySQL's duplicate entry error
-			}
-			else {
-				MessageBox::Show("Saving Grade Failed " + ex->Message);
-			}
-			sqlConn->Close();
+		catch (Exception^ ex) {
+			MessageBox::Show("Saving Grade Failed " + ex->Message);
 		}
 	}
 }
@@ -453,34 +452,20 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// Data is valid, now update the grade
+		// CHANGED: the query that was here now lives in Faculty::updateGrade
 		try {
-			sqlConn->Open();
-			sqlCmd->Parameters->Clear();
-			sqlCmd->CommandText = "UPDATE grades "
-				"JOIN enrollments ON enrollments.id = grades.enrollment_id "
-				"JOIN students ON students.id = enrollments.student_id "
-				"JOIN courses ON courses.id = enrollments.course_id "
-				"SET grades.score = @score, grades.grade_letter = "
-				"(SELECT grade_letter FROM grading_scale WHERE @score BETWEEN min_score AND max_score LIMIT 1) "
-				"WHERE students.index_number = @index AND courses.course_code = @code";
-			sqlCmd->Parameters->AddWithValue("@score", score);
-			sqlCmd->Parameters->AddWithValue("@index", GetIndexNumber());
-			sqlCmd->Parameters->AddWithValue("@code", txtCourse->Text);
-			int rows = sqlCmd->ExecuteNonQuery();
-			sqlConn->Close();
-
-			if (rows == 0) {
-				MessageBox::Show("No grade saved yet for this student, use Save first");// nothing to update
+			int enrollment = FindEnrollment(true);
+			if (enrollment == 0) {
+				MessageBox::Show("This student is not enrolled in one of your allocations for " + txtCourse->Text);
+				return;
 			}
-			else {
-				MessageBox::Show("Grade updated");
-				LoadGrades("");
-			}
+			Faculty^ f = safe_cast<Faculty^>(user);
+			f->updateGrade(enrollment, score);
+			MessageBox::Show("Grade updated");
+			LoadGrades("");
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Updating Grade Failed " + ex->Message);
-			sqlConn->Close();
 		}
 	}
 }

@@ -21,7 +21,7 @@ public:
         status = true;
     }
 
-    void addGrade(int enrollmentID, int score) {
+    void addGrade(int enrollmentID, double score) {
         checkScore(score);
         int rows = AdminDb::Execute(
             "INSERT INTO grades (enrollment_id, score, grade_letter) "
@@ -39,7 +39,7 @@ public:
         }
     }
 
-    void updateGrade(int enrollmentID, int score) {
+    void updateGrade(int enrollmentID, double score) {
         checkScore(score);
         int rows = AdminDb::Execute(
             "UPDATE grades g "
@@ -68,7 +68,7 @@ public:
     }
 
 private:
-    void checkScore(int score) {
+    void checkScore(double score) {
         if (score < 0 || score > 100) {
             throw gcnew ArgumentOutOfRangeException("score", "Score must be from 0 to 100");
         }
