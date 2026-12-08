@@ -1,7 +1,7 @@
 #pragma once
 #include "user.h"
 #include "adminDb.h"
-#include "AdminUser.h" // CHANGED: added to use the new child class
+#include "AdminUser.h" 
 
 namespace ICPFinal {
 
@@ -821,7 +821,7 @@ namespace ICPFinal {
 			return;
 		}
 		try {
-			// CHANGED: deactivating now uses the Admin method; reactivating is unchanged
+			
 			if (activate) {
 				AdminDb::Execute("UPDATE users SET is_active = @active WHERE id = @user", "@active", activate ? 1 : 0, "@user", globalUserID);
 			}

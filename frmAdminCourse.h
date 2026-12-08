@@ -1,7 +1,7 @@
 #pragma once
 #include "user.h"
 #include "adminDb.h"
-#include "AdminUser.h" // CHANGED: added to use the new child class
+#include "AdminUser.h" 
 
 namespace ICPFinal {
 
@@ -926,7 +926,7 @@ namespace ICPFinal {
 			MessageBoxButtons::YesNo, MessageBoxIcon::Question) != System::Windows::Forms::DialogResult::Yes) {
 			return;
 		}
-		// CHANGED: the transaction that deletes the course now lives in Admin::delCourse
+		
 		try {
 			Admin^ a = safe_cast<Admin^>(user);
 			a->delCourse(globalCourseID);

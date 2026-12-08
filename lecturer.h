@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "FacultyUser.h" // CHANGED: added to use the new child class
+#include "FacultyUser.h" 
 #include "lecturerpage.h"
 #include "mainLogin.h"
 
@@ -40,7 +40,7 @@ namespace ICPFinal {
 		lecturer(User^ u)
 		{
 			InitializeComponent();
-			// CHANGED: was 'user = u;'. Sign-in now fills a Faculty object, which is passed on to the next pages
+			
 			user = gcnew Faculty();
 		}
 

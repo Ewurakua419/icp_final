@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "StudentUser.h" // CHANGED: added to use the new child class
+#include "StudentUser.h"
 #include "frmstudentProfile.h"
 #include "frmstudentCourse.h"
 #include "frmCourses.h"
@@ -219,7 +219,7 @@ namespace ICPFinal {
 		frmProf.ShowDialog();
 	}
 private: System::Void registerCourseToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	// CHANGED: the Student method now opens frmstudentCourse
+	
 	Student^ s = safe_cast<Student^>(user);
 	s->enrollCourse();
 }
@@ -236,7 +236,7 @@ private: System::Void viewLecturersToolStripMenuItem_Click(System::Object^ sende
 	frmLect.ShowDialog();
 }
 private: System::Void overallGradesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-	// CHANGED: the Student method now opens frmOverallGrades
+	
 	Student^ s = safe_cast<Student^>(user);
 	s->viewGrades();
 }
