@@ -1,0 +1,266 @@
+classDiagram
+direction TB
+
+%% ---------- People (inheritance) ----------
+class Person {
+  <<abstract>>
+  +int id
+  +String fName
+  +String lName
+  +String otherNames
+  +String email
+  +String phone
+  +String password
+  +String profilePicture
+  +bool isActive
+  +FullName() String
+  +RoleName()* String
+  +Validate() String
+  +SetActive(bool active)
+  +IsValidEmail(email)$ bool
+  +PicturePath(path)$ String
+  +SavePicture(file)$ String
+  #SaveAccount(conn, trans, role) int
+  #LoadAccount(row)
+  #CheckSignIn(email, password, role)$ int
+}
+class Student {
+  +int studentId
+  +String indexNumber
+  +int programmeId
+  +String programmeName
+  +int admissionSessionId
+  +int level
+  +int graduationYear
+  +String status
+  +RoleName() String
+  +Validate() String
+  +Save()
+  +RegisterForCourse(code, semester) String
+  +HasPassed(courseId) bool
+  +MissingPrerequisites(courseId) String
+  +IsClearedForRegistration(sessionId) bool
+  +SetClearance(sessionId, reg, results, reason, adminId)
+  +ClearForRegistration(studentIds, sessionId, adminId)$
+  +Load(studentId)$ Student
+  +LoadByUser(userId)$ Student
+  +SignIn(email, password)$ Student
+  +FromPerson(person)$ Student
+}
+class Faculty {
+  +int lecturerId
+  +String staffId
+  +String academicTitle
+  +int departmentId
+  +String departmentName
+  +FullName() String
+  +RoleName() String
+  +Validate() String
+  +Save()
+  +Load(lecturerId)$ Faculty
+  +LoadByUser(userId)$ Faculty
+  +SignIn(email, password)$ Faculty
+}
+class AdminStaff {
+  +int adminId
+  +String staffId
+  +String officeTitle
+  +RoleName() String
+  +Validate() String
+  +Save()
+  +Load(adminId)$ AdminStaff
+  +LoadByUser(userId)$ AdminStaff
+  +SignIn(email, password)$ AdminStaff
+}
+Person <|-- Student
+Person <|-- Faculty
+Person <|-- AdminStaff
+
+%% ---------- Academic structure ----------
+class Department {
+  +int id
+  +String name
+  +int hodLecturerId
+  +Validate() String
+  +Save()
+  +Delete()
+  +Load(id)$ Department
+}
+class Programme {
+  +int id
+  +int departmentId
+  +String departmentName
+  +String name
+  +String type
+  +int normalYears
+  +int maxYears
+  +bool hasRequirements
+  +int minTotalCredits
+  +int minCoreCredits
+  +int minElectiveCredits
+  +double minCGPA
+  +Validate() String
+  +Save()
+  +SaveRequirements()
+  +Delete()
+  +Load(id)$ Programme
+}
+class Course {
+  +int id
+  +String code
+  +String title
+  +int credits
+  +List~ProgrammeCourse~ placements
+  +List~Course~ prerequisites
+  +DisplayName() String
+  +Validate() String
+  +Save()
+  +Delete()
+  +Load(id)$ Course
+}
+class ProgrammeCourse {
+  +int programmeId
+  +String programmeName
+  +int level
+  +int semester
+  +String courseType
+  +SamePlaceAs(other) bool
+}
+class AcademicSession {
+  +int id
+  +String name
+  +int currentSemester
+  +DateTime startDate
+  +DateTime endDate
+  +bool isActive
+  +bool registrationOpen
+  +bool gradeEntryOpen
+  +Validate() String
+  +Save()
+  +Delete()
+  +Load(id)$ AcademicSession
+  +Active()$ AcademicSession
+  +ActiveId()$ int
+}
+class CourseAllocation {
+  +int id
+  +int lecturerId
+  +int courseId
+  +int sessionId
+  +int semester
+  +Validate() String
+  +Save()
+  +Delete()
+  +Load(id)$ CourseAllocation
+}
+Department "1" o-- "*" Faculty : employs
+Department "0..1" --> "1" Faculty : headed by
+Department "1" o-- "*" Programme : offers
+Student "*" --> "1" Programme : studies
+Course "1" *-- "*" ProgrammeCourse : placed in
+ProgrammeCourse "*" --> "1" Programme
+Course "*" --> "*" Course : prerequisites
+Faculty "1" -- "*" CourseAllocation : teaches
+CourseAllocation "*" --> "1" Course
+CourseAllocation "*" --> "1" AcademicSession
+
+%% ---------- Records and fees ----------
+class Enrollment {
+  +int id
+  +int studentId
+  +Course course
+  +String courseType
+  +int sessionId
+  +String sessionName
+  +int semester
+  +bool isRetake
+  +Grade grade
+  +IsGraded() bool
+  +QualityPoints() double
+}
+class Grade {
+  +int id
+  +int enrollmentId
+  +double score
+  +String letter
+  +double gradePoint
+  +bool isPublished
+  +IsPass() bool
+  +LetterFor(score)$ String
+  +SetPublished(gradeIds, publish)$ int
+}
+class Transcript {
+  +Student student
+  +List~Enrollment~ enrollments
+  +bool publishedOnly
+  +GradedCount() int
+  +CreditsTaken() int
+  +CreditsEarned() int
+  +CreditsEarned(type) int
+  +CGPA() double
+  +DegreeClass() String
+  +MeetsRequirements(programme) bool
+  +ToTable() DataTable
+  +For(student, publishedOnly, currentOnly)$ Transcript
+}
+class FeeStructure {
+  +int id
+  +int programmeId
+  +int sessionId
+  +int level
+  +double totalAmount
+  +double minRegistrationPct
+  +double minResultsPct
+  +BalanceFor(studentId) double
+  +Validate() String
+  +Save()
+  +Delete()
+}
+class FeePayment {
+  +int id
+  +int studentId
+  +int feeStructureId
+  +double amountPaid
+  +String reference
+  +String method
+  +String status
+  +DateTime paymentDate
+  +Validate() String
+  +Save()
+}
+Student "1" -- "*" Enrollment : registers
+Enrollment "*" --> "1" Course
+Enrollment "*" --> "1" AcademicSession
+Enrollment "1" *-- "0..1" Grade : contains
+Transcript "*" --> "1" Student : for
+Transcript "1" o-- "*" Enrollment : lists
+Transcript ..> Programme : checks requirements
+Student "1" -- "*" FeePayment : pays
+FeePayment "*" --> "1" FeeStructure
+FeeStructure "*" --> "1" Programme
+FeeStructure "*" --> "1" AcademicSession
+
+%% ---------- Shared helpers ----------
+class Database {
+  <<static>>
+  +String ConnectionStr$
+  +Query(sql, args)$ DataTable
+  +Scalar(sql, args)$ Object
+  +Execute(sql, args)$ int
+  +Insert(sql, args)$ int
+  +ExecuteIn(conn, trans, sql, args)$ long
+  +Rollback(trans)$
+}
+class FormHelper {
+  <<static>>
+  +FillCombo(combo, noneText, sql, args)$
+  +SelectedId(combo)$ int
+  +IsMissing(box, name)$ bool
+  +HasError(message)$ bool
+  +ShowError(ex, duplicateText, inUseText)$
+  +ShowPicture(box, path)$
+  +BrowsePicture()$ String
+}
+Person ..> Database : loads and saves through
+FormHelper ..> Database
+note for Database "Every model class loads and saves through Database. The forms use FormHelper for dropdowns, messages and pictures."

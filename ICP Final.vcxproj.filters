@@ -90,6 +90,15 @@
     <ClCompile Include="frmAdminDepartment.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="frmAdminFees.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmAdminPayments.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmStudentFees.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="frmAdminFaculty.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -149,7 +158,7 @@
     <ClInclude Include="frmstudentProfile.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmstudentCourse.h">
+    <ClInclude Include="frmstudentCourse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="frmLecturers.h">
@@ -180,6 +189,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="frmAdminDepartment.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Fee.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frmAdminFees.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frmAdminPayments.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frmStudentFees.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="frmAdminFaculty.h">

@@ -2,6 +2,7 @@
 #include "user.h"
 #include "frmstudentCourse.h"
 #include "frmOverallGrades.h"
+#include "frmStudentFees.h"
 
 using namespace System;
 
@@ -30,6 +31,12 @@ public:
     // Reuses the existing grades form
     void viewGrades() {
         ICPFinal::frmOverallGrades form(this);
+        form.ShowDialog();
+    }
+
+    // Shows this session's fee, what has been paid, the balance and the payment history
+    void viewFees() {
+        ICPFinal::frmStudentFees form(this);
         form.ShowDialog();
     }
 };

@@ -10,6 +10,8 @@
 #include "frmAdminProgramme.h"
 #include "frmAdminSession.h"
 #include "frmAdminAccount.h"
+#include "frmAdminFees.h"
+#include "frmAdminPayments.h"
 
 namespace ICPFinal {
 
@@ -68,6 +70,8 @@ namespace ICPFinal {
 	private: System::Windows::Forms::ToolStripMenuItem^ addAcademicSessionsToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ addAdminToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ addStudentsToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ feePaymentsToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ setFeesToolStripMenuItem;
 	private: System::Windows::Forms::Label^ lblWelcome;
 	private: System::Windows::Forms::Label^ lblSignedIn;
 	private: System::Windows::Forms::Label^ lblHint;
@@ -100,6 +104,8 @@ namespace ICPFinal {
 			this->addAcademicSessionsToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->addAdminToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->addStudentsToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->feePaymentsToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->setFeesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->lblWelcome = (gcnew System::Windows::Forms::Label());
 			this->lblSignedIn = (gcnew System::Windows::Forms::Label());
 			this->lblHint = (gcnew System::Windows::Forms::Label());
@@ -122,9 +128,10 @@ namespace ICPFinal {
 			//
 			// administrationToolStripMenuItem
 			//
-			this->administrationToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(5) {
+			this->administrationToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(6) {
 				this->manageFacultyToolStripMenuItem,
-					this->manageStudentToolStripMenuItem, this->allocateCoursesToolStripMenuItem, this->publishGradesToolStripMenuItem, this->studentClearanceToolStripMenuItem
+					this->manageStudentToolStripMenuItem, this->allocateCoursesToolStripMenuItem, this->publishGradesToolStripMenuItem, this->studentClearanceToolStripMenuItem,
+					this->feePaymentsToolStripMenuItem
 			});
 			this->administrationToolStripMenuItem->Name = L"administrationToolStripMenuItem";
 			this->administrationToolStripMenuItem->Size = System::Drawing::Size(191, 36);
@@ -165,12 +172,19 @@ namespace ICPFinal {
 			this->studentClearanceToolStripMenuItem->Text = L"Student Clearance";
 			this->studentClearanceToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::studentClearanceToolStripMenuItem_Click);
 			//
+			// feePaymentsToolStripMenuItem
+			//
+			this->feePaymentsToolStripMenuItem->Name = L"feePaymentsToolStripMenuItem";
+			this->feePaymentsToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->feePaymentsToolStripMenuItem->Text = L"Fee Payments";
+			this->feePaymentsToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::feePaymentsToolStripMenuItem_Click);
+			//
 			// systemSetupToolStripMenuItem
 			//
-			this->systemSetupToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(7) {
+			this->systemSetupToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(8) {
 				this->addFacultyToolStripMenuItem,
 					this->addDepartmentToolStripMenuItem, this->addCourseToolStripMenuItem, this->addProgramsToolStripMenuItem, this->addAcademicSessionsToolStripMenuItem,
-					this->addAdminToolStripMenuItem, this->addStudentsToolStripMenuItem
+					this->setFeesToolStripMenuItem, this->addAdminToolStripMenuItem, this->addStudentsToolStripMenuItem
 			});
 			this->systemSetupToolStripMenuItem->Name = L"systemSetupToolStripMenuItem";
 			this->systemSetupToolStripMenuItem->Size = System::Drawing::Size(177, 36);
@@ -210,6 +224,13 @@ namespace ICPFinal {
 			this->addAcademicSessionsToolStripMenuItem->Size = System::Drawing::Size(400, 44);
 			this->addAcademicSessionsToolStripMenuItem->Text = L"Add Academic Sessions";
 			this->addAcademicSessionsToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::addAcademicSessionsToolStripMenuItem_Click);
+			//
+			// setFeesToolStripMenuItem
+			//
+			this->setFeesToolStripMenuItem->Name = L"setFeesToolStripMenuItem";
+			this->setFeesToolStripMenuItem->Size = System::Drawing::Size(400, 44);
+			this->setFeesToolStripMenuItem->Text = L"Set Fees";
+			this->setFeesToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmMain::setFeesToolStripMenuItem_Click);
 			//
 			// addAdminToolStripMenuItem
 			//
@@ -300,6 +321,10 @@ namespace ICPFinal {
 		frmAdminClearance frm(user);
 		frm.ShowDialog();
 	}
+	private: System::Void feePaymentsToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmAdminPayments frm(user);
+		frm.ShowDialog();
+	}
 
 	// ---------- System Setup ----------
 	private: System::Void addFacultyToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -320,6 +345,10 @@ namespace ICPFinal {
 	}
 	private: System::Void addAcademicSessionsToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmAdminSession frm(user);
+		frm.ShowDialog();
+	}
+	private: System::Void setFeesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmAdminFees frm(user);
 		frm.ShowDialog();
 	}
 	private: System::Void addAdminToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
