@@ -149,6 +149,7 @@
     <ClCompile Include="frmGrade.cpp" />
     <ClCompile Include="frmLecturers.cpp" />
     <ClCompile Include="frmMain.cpp" />
+    <ClCompile Include="frmMyCourses.cpp" />
     <ClCompile Include="frmOverallGrades.cpp" />
     <ClCompile Include="frmProfile.cpp" />
     <ClCompile Include="frmReport.cpp" />
@@ -173,6 +174,9 @@
     <ClInclude Include="adminDb.h" />
     <ClInclude Include="AdminUser.h" />
     <ClInclude Include="FacultyUser.h" />
+    <ClInclude Include="frmMyCourses.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmstudentCourse1.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -299,6 +303,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMyCourses.resx">
+      <DependentUpon>frmMyCourses.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmOverallGrades.resx">
       <DependentUpon>frmOverallGrades.h</DependentUpon>
