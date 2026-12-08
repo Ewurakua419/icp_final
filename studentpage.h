@@ -131,7 +131,7 @@ namespace ICPFinal {
 			// viewProfileToolStripMenuItem
 			// 
 			this->viewProfileToolStripMenuItem->Name = L"viewProfileToolStripMenuItem";
-			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewProfileToolStripMenuItem->Size = System::Drawing::Size(273, 44);
 			this->viewProfileToolStripMenuItem->Text = L"View Profile";
 			this->viewProfileToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewProfileToolStripMenuItem_Click_1);
 			// 
@@ -148,14 +148,14 @@ namespace ICPFinal {
 			// registerCourseToolStripMenuItem
 			// 
 			this->registerCourseToolStripMenuItem->Name = L"registerCourseToolStripMenuItem";
-			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(313, 44);
+			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->registerCourseToolStripMenuItem->Text = L"Register Course";
 			this->registerCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::registerCourseToolStripMenuItem_Click);
 			// 
 			// viewCourseToolStripMenuItem
 			// 
 			this->viewCourseToolStripMenuItem->Name = L"viewCourseToolStripMenuItem";
-			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(313, 44);
+			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->viewCourseToolStripMenuItem->Text = L"View Course";
 			this->viewCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewCourseToolStripMenuItem_Click);
 			// 
@@ -186,14 +186,14 @@ namespace ICPFinal {
 			// overallGradesToolStripMenuItem
 			// 
 			this->overallGradesToolStripMenuItem->Name = L"overallGradesToolStripMenuItem";
-			this->overallGradesToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->overallGradesToolStripMenuItem->Size = System::Drawing::Size(353, 44);
 			this->overallGradesToolStripMenuItem->Text = L"Overall grades";
 			this->overallGradesToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::overallGradesToolStripMenuItem_Click);
 			// 
 			// generateTranscriptToolStripMenuItem
 			// 
 			this->generateTranscriptToolStripMenuItem->Name = L"generateTranscriptToolStripMenuItem";
-			this->generateTranscriptToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->generateTranscriptToolStripMenuItem->Size = System::Drawing::Size(353, 44);
 			this->generateTranscriptToolStripMenuItem->Text = L"Generate Transcript";
 			this->generateTranscriptToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::generateTranscriptToolStripMenuItem_Click);
 			//

@@ -133,14 +133,14 @@ namespace ICPFinal {
 			// addGradeToolStripMenuItem
 			// 
 			this->addGradeToolStripMenuItem->Name = L"addGradeToolStripMenuItem";
-			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(321, 44);
+			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->addGradeToolStripMenuItem->Text = L"Add Grade";
 			this->addGradeToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::addGradeToolStripMenuItem_Click);
 			// 
 			// generateReportToolStripMenuItem
 			// 
 			this->generateReportToolStripMenuItem->Name = L"generateReportToolStripMenuItem";
-			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(321, 44);
+			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->generateReportToolStripMenuItem->Text = L"Generate Report";
 			this->generateReportToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::generateReportToolStripMenuItem_Click);
 			// 
@@ -154,7 +154,7 @@ namespace ICPFinal {
 			// viewDepartmentToolStripMenuItem
 			// 
 			this->viewDepartmentToolStripMenuItem->Name = L"viewDepartmentToolStripMenuItem";
-			this->viewDepartmentToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewDepartmentToolStripMenuItem->Size = System::Drawing::Size(333, 44);
 			this->viewDepartmentToolStripMenuItem->Text = L"View Department";
 			this->viewDepartmentToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::viewDepartmentToolStripMenuItem_Click);
 			// 

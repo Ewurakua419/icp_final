@@ -342,6 +342,7 @@
     <EmbeddedResource Include="frmReport.resx">
       <DependentUpon>frmReport.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmstudentCourse.resx" />
     <EmbeddedResource Include="frmstudentProfile.resx">
       <DependentUpon>frmstudentProfile.h</DependentUpon>
     </EmbeddedResource>
