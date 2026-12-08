@@ -166,13 +166,13 @@
     <ClCompile Include="studentpage.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\Downloads\student_forms\student_forms\frmstudentCourse.h" />
     <ClInclude Include="admin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="adminDb.h" />
     <ClInclude Include="AdminUser.h" />
     <ClInclude Include="FacultyUser.h" />
+    <ClInclude Include="frmstudentCourse.h" />
     <ClInclude Include="StudentUser.h" />
     <ClInclude Include="frmAdminAccount.h">
       <FileType>CppForm</FileType>
@@ -315,6 +315,7 @@
     <EmbeddedResource Include="frmReport.resx">
       <DependentUpon>frmReport.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmstudentCourse.resx" />
     <EmbeddedResource Include="frmstudentProfile.resx">
       <DependentUpon>frmstudentProfile.h</DependentUpon>
     </EmbeddedResource>
