@@ -18,9 +18,7 @@ namespace ICPFinal {
 		MyForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 
 	protected:

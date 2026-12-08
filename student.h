@@ -32,9 +32,7 @@ namespace ICPFinal {
 		student(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		student(User^ u)
 		{

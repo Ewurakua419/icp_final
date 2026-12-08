@@ -250,5 +250,77 @@ namespace ICPFinal {
 				MessageBox::Show("Database Error: " + ex->Message, "Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 		}
+
+		// Call straight after InitializeComponent. It does two things:
+		// 1. Makes the page big enough for all its controls again. Windows cuts a form down to the
+		//    screen size before WinForms shrinks it for a high-DPI screen, so on a 200% laptop a
+		//    page designed wider or taller than the screen lost its right or bottom edge.
+		// 2. Lets the page be maximized without everything staying in the top-left corner.
+		//    When the form loads, its biggest table (and the panel it sits in) is set to grow
+		//    downwards, controls above it stay at the top, controls below it stay at the bottom,
+		//    and the whole page stays centred left to right.
+		static void FitToScreen(Form^ form)
+		{
+			int margin = Int32::MaxValue;// the gap on the left, used for the right and bottom too
+			int right = 0;
+			int bottom = 0;
+			for each (Control^ c in form->Controls) {
+				if (c->Dock == DockStyle::None) {
+					margin = Math::Min(margin, c->Left);
+					right = Math::Max(right, c->Right);
+					bottom = Math::Max(bottom, c->Bottom);
+				}
+			}
+			if (margin != Int32::MaxValue) {
+				Drawing::Rectangle screen = Screen::FromPoint(Control::MousePosition)->WorkingArea;
+				int frameW = form->Width - form->ClientSize.Width;// title bar and borders
+				int frameH = form->Height - form->ClientSize.Height;
+				int width = Math::Min(Math::Max(form->ClientSize.Width, right + margin), screen.Width - frameW);
+				int height = Math::Min(Math::Max(form->ClientSize.Height, bottom + margin), screen.Height - frameH);
+				form->ClientSize = Drawing::Size(width, height);
+			}
+			form->Load += gcnew EventHandler(&AdminDb::AnchorControls);
+		}
+
+	private:
+		// Runs on Load, after the constructor has finished hiding or moving controls
+		static void AnchorControls(Object^ sender, EventArgs^ e)
+		{
+			Form^ form = safe_cast<Form^>(sender);
+			Control^ holder = BiggestGrid(form);// ends up as the form's own control that the table sits in
+			while (holder != nullptr && holder->Parent != form) {
+				holder->Anchor = AnchorStyles::Top | AnchorStyles::Bottom | AnchorStyles::Left | AnchorStyles::Right;
+				holder = holder->Parent;
+			}
+			for each (Control^ c in form->Controls) {
+				if (c->Dock != DockStyle::None) {
+					continue;// docked controls already resize with the form
+				}
+				if (c == holder) {
+					c->Anchor = AnchorStyles::Top | AnchorStyles::Bottom;
+				}
+				else if (holder != nullptr && c->Top >= holder->Bottom) {
+					c->Anchor = AnchorStyles::Bottom;
+				}
+				else {
+					c->Anchor = AnchorStyles::Top;// no Left or Right, so it keeps its place in the middle
+				}
+			}
+		}
+
+		static DataGridView^ BiggestGrid(Control^ parent)
+		{
+			DataGridView^ best = nullptr;
+			for each (Control^ c in parent->Controls) {
+				DataGridView^ found = dynamic_cast<DataGridView^>(c);
+				if (found == nullptr) {
+					found = BiggestGrid(c);
+				}
+				if (found != nullptr && (best == nullptr || found->Width * found->Height > best->Width * best->Height)) {
+					best = found;
+				}
+			}
+			return best;
+		}
 	};
 }

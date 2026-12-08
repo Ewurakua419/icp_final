@@ -28,9 +28,7 @@ namespace ICPFinal {
 		mainLogin(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 
 	protected:

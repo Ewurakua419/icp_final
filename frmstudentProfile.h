@@ -26,9 +26,7 @@ namespace ICPFinal {
 		frmstudentProfile(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 
 		// studentpage.h passes in the signed in student

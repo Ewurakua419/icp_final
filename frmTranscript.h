@@ -28,9 +28,7 @@ namespace ICPFinal {
 		frmTranscript(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		frmTranscript(User^ u)
 		{

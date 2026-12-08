@@ -32,11 +32,13 @@ namespace ICPFinal {
 		frmAdminStudent(void)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 		}
 		// manage = false opens Add Students, manage = true opens Manage Student
 		frmAdminStudent(User^ u, bool manage)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 			user = u;
 			SetMode(manage);
 			LoadLists();
@@ -113,6 +115,7 @@ namespace ICPFinal {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAdminStudent::typeid));
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
@@ -156,194 +159,241 @@ namespace ICPFinal {
 			this->btnBrowsePic = (gcnew System::Windows::Forms::Button());
 			this->btnRemovePic = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numGradYear))->BeginInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->BeginInit();
 			this->panel1->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->BeginInit();
 			this->SuspendLayout();
-			//
+			// 
 			// label1
-			//
+			// 
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.875F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->label1->Location = System::Drawing::Point(640, 20);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(296, 42);
+			this->label1->Size = System::Drawing::Size(293, 42);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Manage Student";
-			//
+			// 
 			// label2
-			//
+			// 
 			this->label2->AutoSize = true;
 			this->label2->Location = System::Drawing::Point(60, 100);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(122, 25);
 			this->label2->TabIndex = 1;
 			this->label2->Text = L"First Name:";
-			//
-			// txtFirstName
-			//
-			this->txtFirstName->Location = System::Drawing::Point(240, 96);
-			this->txtFirstName->Name = L"txtFirstName";
-			this->txtFirstName->Size = System::Drawing::Size(400, 31);
-			this->txtFirstName->TabIndex = 2;
-			//
+			// 
 			// label3
-			//
+			// 
 			this->label3->AutoSize = true;
 			this->label3->Location = System::Drawing::Point(60, 160);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(121, 25);
 			this->label3->TabIndex = 3;
 			this->label3->Text = L"Last Name:";
-			//
-			// txtLastName
-			//
-			this->txtLastName->Location = System::Drawing::Point(240, 156);
-			this->txtLastName->Name = L"txtLastName";
-			this->txtLastName->Size = System::Drawing::Size(400, 31);
-			this->txtLastName->TabIndex = 4;
-			//
+			// 
 			// label4
-			//
+			// 
 			this->label4->AutoSize = true;
 			this->label4->Location = System::Drawing::Point(60, 220);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(139, 25);
+			this->label4->Size = System::Drawing::Size(144, 25);
 			this->label4->TabIndex = 5;
 			this->label4->Text = L"Other Names:";
-			//
-			// txtOtherNames
-			//
-			this->txtOtherNames->Location = System::Drawing::Point(240, 216);
-			this->txtOtherNames->Name = L"txtOtherNames";
-			this->txtOtherNames->Size = System::Drawing::Size(400, 31);
-			this->txtOtherNames->TabIndex = 6;
-			//
+			// 
 			// label5
-			//
+			// 
 			this->label5->AutoSize = true;
 			this->label5->Location = System::Drawing::Point(60, 280);
 			this->label5->Name = L"label5";
 			this->label5->Size = System::Drawing::Size(71, 25);
 			this->label5->TabIndex = 7;
 			this->label5->Text = L"Email:";
-			//
-			// txtEmail
-			//
-			this->txtEmail->Location = System::Drawing::Point(240, 276);
-			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(400, 31);
-			this->txtEmail->TabIndex = 8;
-			//
+			// 
 			// label6
-			//
+			// 
 			this->label6->AutoSize = true;
 			this->label6->Location = System::Drawing::Point(60, 340);
 			this->label6->Name = L"label6";
 			this->label6->Size = System::Drawing::Size(80, 25);
 			this->label6->TabIndex = 9;
 			this->label6->Text = L"Phone:";
-			//
-			// txtPhone
-			//
-			this->txtPhone->Location = System::Drawing::Point(240, 336);
-			this->txtPhone->Name = L"txtPhone";
-			this->txtPhone->Size = System::Drawing::Size(400, 31);
-			this->txtPhone->TabIndex = 10;
-			//
+			// 
 			// label7
-			//
+			// 
 			this->label7->AutoSize = true;
 			this->label7->Location = System::Drawing::Point(60, 400);
 			this->label7->Name = L"label7";
 			this->label7->Size = System::Drawing::Size(160, 25);
 			this->label7->TabIndex = 11;
 			this->label7->Text = L"New Password:";
-			//
-			// txtPassword
-			//
-			this->txtPassword->Location = System::Drawing::Point(240, 396);
-			this->txtPassword->Name = L"txtPassword";
-			this->txtPassword->Size = System::Drawing::Size(400, 31);
-			this->txtPassword->TabIndex = 12;
-			this->txtPassword->UseSystemPasswordChar = true;
-			//
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->Location = System::Drawing::Point(700, 100);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(151, 25);
+			this->label8->TabIndex = 14;
+			this->label8->Text = L"Index Number:";
+			// 
+			// label9
+			// 
+			this->label9->AutoSize = true;
+			this->label9->Location = System::Drawing::Point(700, 160);
+			this->label9->Name = L"label9";
+			this->label9->Size = System::Drawing::Size(128, 25);
+			this->label9->TabIndex = 16;
+			this->label9->Text = L"Programme:";
+			// 
+			// label10
+			// 
+			this->label10->AutoSize = true;
+			this->label10->Location = System::Drawing::Point(700, 220);
+			this->label10->Name = L"label10";
+			this->label10->Size = System::Drawing::Size(200, 25);
+			this->label10->TabIndex = 18;
+			this->label10->Text = L"Admission Session:";
+			// 
+			// label11
+			// 
+			this->label11->AutoSize = true;
+			this->label11->Location = System::Drawing::Point(700, 280);
+			this->label11->Name = L"label11";
+			this->label11->Size = System::Drawing::Size(147, 25);
+			this->label11->TabIndex = 20;
+			this->label11->Text = L"Current Level:";
+			// 
+			// label12
+			// 
+			this->label12->AutoSize = true;
+			this->label12->Location = System::Drawing::Point(700, 340);
+			this->label12->Name = L"label12";
+			this->label12->Size = System::Drawing::Size(176, 25);
+			this->label12->TabIndex = 22;
+			this->label12->Text = L"Graduation Year:";
+			// 
+			// label13
+			// 
+			this->label13->AutoSize = true;
+			this->label13->Location = System::Drawing::Point(700, 400);
+			this->label13->Name = L"label13";
+			this->label13->Size = System::Drawing::Size(182, 25);
+			this->label13->TabIndex = 24;
+			this->label13->Text = L"Enrolment Status:";
+			// 
+			// label14
+			// 
+			this->label14->AutoSize = true;
+			this->label14->Location = System::Drawing::Point(700, 460);
+			this->label14->Name = L"label14";
+			this->label14->Size = System::Drawing::Size(96, 25);
+			this->label14->TabIndex = 26;
+			this->label14->Text = L"Account:";
+			// 
+			// label15
+			// 
+			this->label15->AutoSize = true;
+			this->label15->Location = System::Drawing::Point(420, 974);
+			this->label15->Name = L"label15";
+			this->label15->Size = System::Drawing::Size(140, 25);
+			this->label15->TabIndex = 34;
+			this->label15->Text = L"Find Student:";
+			// 
 			// lblPasswordHint
-			//
+			// 
 			this->lblPasswordHint->AutoSize = true;
 			this->lblPasswordHint->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 6.5F, System::Drawing::FontStyle::Italic, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->lblPasswordHint->ForeColor = System::Drawing::Color::DimGray;
 			this->lblPasswordHint->Location = System::Drawing::Point(240, 430);
 			this->lblPasswordHint->Name = L"lblPasswordHint";
-			this->lblPasswordHint->Size = System::Drawing::Size(300, 20);
+			this->lblPasswordHint->Size = System::Drawing::Size(344, 22);
 			this->lblPasswordHint->TabIndex = 13;
 			this->lblPasswordHint->Text = L"Leave blank to keep the current password";
-			//
-			// label8
-			//
-			this->label8->AutoSize = true;
-			this->label8->Location = System::Drawing::Point(700, 100);
-			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(150, 25);
-			this->label8->TabIndex = 14;
-			this->label8->Text = L"Index Number:";
-			//
+			// 
+			// lblStatus
+			// 
+			this->lblStatus->AutoSize = true;
+			this->lblStatus->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.875F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblStatus->Location = System::Drawing::Point(920, 460);
+			this->lblStatus->Name = L"lblStatus";
+			this->lblStatus->Size = System::Drawing::Size(20, 25);
+			this->lblStatus->TabIndex = 27;
+			this->lblStatus->Text = L"-";
+			// 
+			// txtFirstName
+			// 
+			this->txtFirstName->Location = System::Drawing::Point(240, 96);
+			this->txtFirstName->Name = L"txtFirstName";
+			this->txtFirstName->Size = System::Drawing::Size(400, 31);
+			this->txtFirstName->TabIndex = 2;
+			// 
+			// txtLastName
+			// 
+			this->txtLastName->Location = System::Drawing::Point(240, 156);
+			this->txtLastName->Name = L"txtLastName";
+			this->txtLastName->Size = System::Drawing::Size(400, 31);
+			this->txtLastName->TabIndex = 4;
+			// 
+			// txtOtherNames
+			// 
+			this->txtOtherNames->Location = System::Drawing::Point(240, 216);
+			this->txtOtherNames->Name = L"txtOtherNames";
+			this->txtOtherNames->Size = System::Drawing::Size(400, 31);
+			this->txtOtherNames->TabIndex = 6;
+			// 
+			// txtEmail
+			// 
+			this->txtEmail->Location = System::Drawing::Point(240, 276);
+			this->txtEmail->Name = L"txtEmail";
+			this->txtEmail->Size = System::Drawing::Size(400, 31);
+			this->txtEmail->TabIndex = 8;
+			// 
+			// txtPhone
+			// 
+			this->txtPhone->Location = System::Drawing::Point(240, 336);
+			this->txtPhone->Name = L"txtPhone";
+			this->txtPhone->Size = System::Drawing::Size(400, 31);
+			this->txtPhone->TabIndex = 10;
+			// 
+			// txtPassword
+			// 
+			this->txtPassword->Location = System::Drawing::Point(240, 396);
+			this->txtPassword->Name = L"txtPassword";
+			this->txtPassword->Size = System::Drawing::Size(400, 31);
+			this->txtPassword->TabIndex = 12;
+			this->txtPassword->UseSystemPasswordChar = true;
+			// 
 			// txtIndex
-			//
+			// 
 			this->txtIndex->Location = System::Drawing::Point(920, 96);
 			this->txtIndex->Name = L"txtIndex";
 			this->txtIndex->Size = System::Drawing::Size(360, 31);
 			this->txtIndex->TabIndex = 15;
-			//
-			// label9
-			//
-			this->label9->AutoSize = true;
-			this->label9->Location = System::Drawing::Point(700, 160);
-			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(123, 25);
-			this->label9->TabIndex = 16;
-			this->label9->Text = L"Programme:";
-			//
+			// 
 			// cmbProgramme
-			//
+			// 
 			this->cmbProgramme->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbProgramme->FormattingEnabled = true;
 			this->cmbProgramme->Location = System::Drawing::Point(920, 156);
 			this->cmbProgramme->Name = L"cmbProgramme";
 			this->cmbProgramme->Size = System::Drawing::Size(360, 33);
 			this->cmbProgramme->TabIndex = 17;
-			//
-			// label10
-			//
-			this->label10->AutoSize = true;
-			this->label10->Location = System::Drawing::Point(700, 220);
-			this->label10->Name = L"label10";
-			this->label10->Size = System::Drawing::Size(196, 25);
-			this->label10->TabIndex = 18;
-			this->label10->Text = L"Admission Session:";
-			//
+			// 
 			// cmbSession
-			//
+			// 
 			this->cmbSession->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbSession->FormattingEnabled = true;
 			this->cmbSession->Location = System::Drawing::Point(920, 216);
 			this->cmbSession->Name = L"cmbSession";
 			this->cmbSession->Size = System::Drawing::Size(240, 33);
 			this->cmbSession->TabIndex = 19;
-			//
-			// label11
-			//
-			this->label11->AutoSize = true;
-			this->label11->Location = System::Drawing::Point(700, 280);
-			this->label11->Name = L"label11";
-			this->label11->Size = System::Drawing::Size(146, 25);
-			this->label11->TabIndex = 20;
-			this->label11->Text = L"Current Level:";
-			//
+			// 
 			// cmbLevel
-			//
+			// 
 			this->cmbLevel->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbLevel->FormattingEnabled = true;
 			this->cmbLevel->Items->AddRange(gcnew cli::array< System::Object^  >(6) { L"100", L"200", L"300", L"400", L"500", L"600" });
@@ -351,18 +401,9 @@ namespace ICPFinal {
 			this->cmbLevel->Name = L"cmbLevel";
 			this->cmbLevel->Size = System::Drawing::Size(160, 33);
 			this->cmbLevel->TabIndex = 21;
-			//
-			// label12
-			//
-			this->label12->AutoSize = true;
-			this->label12->Location = System::Drawing::Point(700, 340);
-			this->label12->Name = L"label12";
-			this->label12->Size = System::Drawing::Size(172, 25);
-			this->label12->TabIndex = 22;
-			this->label12->Text = L"Graduation Year:";
-			//
+			// 
 			// numGradYear
-			//
+			// 
 			this->numGradYear->Location = System::Drawing::Point(920, 336);
 			this->numGradYear->Maximum = System::Decimal(gcnew cli::array< System::Int32 >(4) { 2100, 0, 0, 0 });
 			this->numGradYear->Minimum = System::Decimal(gcnew cli::array< System::Int32 >(4) { 2000, 0, 0, 0 });
@@ -370,18 +411,9 @@ namespace ICPFinal {
 			this->numGradYear->Size = System::Drawing::Size(160, 31);
 			this->numGradYear->TabIndex = 23;
 			this->numGradYear->Value = System::Decimal(gcnew cli::array< System::Int32 >(4) { 2030, 0, 0, 0 });
-			//
-			// label13
-			//
-			this->label13->AutoSize = true;
-			this->label13->Location = System::Drawing::Point(700, 400);
-			this->label13->Name = L"label13";
-			this->label13->Size = System::Drawing::Size(170, 25);
-			this->label13->TabIndex = 24;
-			this->label13->Text = L"Enrolment Status:";
-			//
+			// 
 			// cmbStatus
-			//
+			// 
 			this->cmbStatus->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cmbStatus->FormattingEnabled = true;
 			this->cmbStatus->Items->AddRange(gcnew cli::array< System::Object^  >(5) {
@@ -392,29 +424,9 @@ namespace ICPFinal {
 			this->cmbStatus->Name = L"cmbStatus";
 			this->cmbStatus->Size = System::Drawing::Size(240, 33);
 			this->cmbStatus->TabIndex = 25;
-			//
-			// label14
-			//
-			this->label14->AutoSize = true;
-			this->label14->Location = System::Drawing::Point(700, 460);
-			this->label14->Name = L"label14";
-			this->label14->Size = System::Drawing::Size(97, 25);
-			this->label14->TabIndex = 26;
-			this->label14->Text = L"Account:";
-			//
-			// lblStatus
-			//
-			this->lblStatus->AutoSize = true;
-			this->lblStatus->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.875F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblStatus->Location = System::Drawing::Point(920, 460);
-			this->lblStatus->Name = L"lblStatus";
-			this->lblStatus->Size = System::Drawing::Size(20, 25);
-			this->lblStatus->TabIndex = 27;
-			this->lblStatus->Text = L"-";
-			//
+			// 
 			// btnSave
-			//
+			// 
 			this->btnSave->Location = System::Drawing::Point(330, 510);
 			this->btnSave->Name = L"btnSave";
 			this->btnSave->Size = System::Drawing::Size(116, 40);
@@ -422,9 +434,9 @@ namespace ICPFinal {
 			this->btnSave->Text = L"Save";
 			this->btnSave->UseVisualStyleBackColor = true;
 			this->btnSave->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnSave_Click);
-			//
+			// 
 			// btnUpdate
-			//
+			// 
 			this->btnUpdate->Location = System::Drawing::Point(470, 510);
 			this->btnUpdate->Name = L"btnUpdate";
 			this->btnUpdate->Size = System::Drawing::Size(116, 40);
@@ -432,9 +444,9 @@ namespace ICPFinal {
 			this->btnUpdate->Text = L"Update";
 			this->btnUpdate->UseVisualStyleBackColor = true;
 			this->btnUpdate->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnUpdate_Click);
-			//
+			// 
 			// btnDeactivate
-			//
+			// 
 			this->btnDeactivate->Location = System::Drawing::Point(610, 510);
 			this->btnDeactivate->Name = L"btnDeactivate";
 			this->btnDeactivate->Size = System::Drawing::Size(160, 40);
@@ -442,9 +454,9 @@ namespace ICPFinal {
 			this->btnDeactivate->Text = L"Deactivate";
 			this->btnDeactivate->UseVisualStyleBackColor = true;
 			this->btnDeactivate->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnDeactivate_Click);
-			//
+			// 
 			// btnClear
-			//
+			// 
 			this->btnClear->Location = System::Drawing::Point(794, 510);
 			this->btnClear->Name = L"btnClear";
 			this->btnClear->Size = System::Drawing::Size(116, 40);
@@ -452,9 +464,9 @@ namespace ICPFinal {
 			this->btnClear->Text = L"Clear";
 			this->btnClear->UseVisualStyleBackColor = true;
 			this->btnClear->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnClear_Click);
-			//
+			// 
 			// btnCancel
-			//
+			// 
 			this->btnCancel->Location = System::Drawing::Point(934, 510);
 			this->btnCancel->Name = L"btnCancel";
 			this->btnCancel->Size = System::Drawing::Size(116, 40);
@@ -462,17 +474,17 @@ namespace ICPFinal {
 			this->btnCancel->Text = L"Cancel";
 			this->btnCancel->UseVisualStyleBackColor = true;
 			this->btnCancel->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnCancel_Click);
-			//
+			// 
 			// panel1
-			//
+			// 
 			this->panel1->Controls->Add(this->dataGridView1);
 			this->panel1->Location = System::Drawing::Point(60, 580);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(1460, 360);
 			this->panel1->TabIndex = 33;
-			//
+			// 
 			// dataGridView1
-			//
+			// 
 			this->dataGridView1->AllowUserToAddRows = false;
 			this->dataGridView1->AllowUserToDeleteRows = false;
 			this->dataGridView1->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
@@ -491,25 +503,16 @@ namespace ICPFinal {
 			this->dataGridView1->Size = System::Drawing::Size(1420, 320);
 			this->dataGridView1->TabIndex = 0;
 			this->dataGridView1->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmAdminStudent::dataGridView1_CellClick);
-			//
-			// label15
-			//
-			this->label15->AutoSize = true;
-			this->label15->Location = System::Drawing::Point(420, 974);
-			this->label15->Name = L"label15";
-			this->label15->Size = System::Drawing::Size(147, 25);
-			this->label15->TabIndex = 34;
-			this->label15->Text = L"Find Student:";
-			//
+			// 
 			// txtFind
-			//
+			// 
 			this->txtFind->Location = System::Drawing::Point(620, 970);
 			this->txtFind->Name = L"txtFind";
 			this->txtFind->Size = System::Drawing::Size(320, 31);
 			this->txtFind->TabIndex = 35;
-			//
+			// 
 			// btnFind
-			//
+			// 
 			this->btnFind->Location = System::Drawing::Point(970, 966);
 			this->btnFind->Name = L"btnFind";
 			this->btnFind->Size = System::Drawing::Size(116, 40);
@@ -517,18 +520,18 @@ namespace ICPFinal {
 			this->btnFind->Text = L"Find";
 			this->btnFind->UseVisualStyleBackColor = true;
 			this->btnFind->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnFind_Click);
-			//
+			// 
 			// lblPicture
-			//
+			// 
 			this->lblPicture->AutoSize = true;
 			this->lblPicture->Location = System::Drawing::Point(1320, 64);
 			this->lblPicture->Name = L"lblPicture";
 			this->lblPicture->Size = System::Drawing::Size(146, 25);
 			this->lblPicture->TabIndex = 37;
 			this->lblPicture->Text = L"Profile Picture";
-			//
+			// 
 			// picProfile
-			//
+			// 
 			this->picProfile->BackColor = System::Drawing::Color::White;
 			this->picProfile->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->picProfile->Location = System::Drawing::Point(1320, 96);
@@ -537,9 +540,9 @@ namespace ICPFinal {
 			this->picProfile->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->picProfile->TabIndex = 38;
 			this->picProfile->TabStop = false;
-			//
+			// 
 			// btnBrowsePic
-			//
+			// 
 			this->btnBrowsePic->Location = System::Drawing::Point(1320, 330);
 			this->btnBrowsePic->Name = L"btnBrowsePic";
 			this->btnBrowsePic->Size = System::Drawing::Size(200, 40);
@@ -547,9 +550,9 @@ namespace ICPFinal {
 			this->btnBrowsePic->Text = L"Upload Photo...";
 			this->btnBrowsePic->UseVisualStyleBackColor = true;
 			this->btnBrowsePic->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnBrowsePic_Click);
-			//
+			// 
 			// btnRemovePic
-			//
+			// 
 			this->btnRemovePic->Location = System::Drawing::Point(1320, 380);
 			this->btnRemovePic->Name = L"btnRemovePic";
 			this->btnRemovePic->Size = System::Drawing::Size(200, 40);
@@ -557,9 +560,9 @@ namespace ICPFinal {
 			this->btnRemovePic->Text = L"Remove Photo";
 			this->btnRemovePic->UseVisualStyleBackColor = true;
 			this->btnRemovePic->Click += gcnew System::EventHandler(this, &frmAdminStudent::btnRemovePic_Click);
-			//
+			// 
 			// frmAdminStudent
-			//
+			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(12, 25);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::SystemColors::ScrollBar;
@@ -606,14 +609,14 @@ namespace ICPFinal {
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->MaximizeBox = false;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"frmAdminStudent";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Students";
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numGradYear))->EndInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->EndInit();
 			this->panel1->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 

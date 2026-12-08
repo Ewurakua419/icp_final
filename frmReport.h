@@ -29,9 +29,7 @@ namespace ICPFinal {
 		frmReport(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 			LoadCourses();
 			sqlConn->ConnectionString = ConnectionStr;
 			sqlConn->Open();

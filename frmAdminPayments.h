@@ -31,10 +31,12 @@ namespace ICPFinal {
 		frmAdminPayments(void)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 		}
 		frmAdminPayments(User^ u)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 			user = u;
 			for each (String^ method in Fee::paymentMethods()) {
 				cmbMethod->Items->Add(method);
@@ -92,6 +94,7 @@ namespace ICPFinal {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAdminPayments::typeid));
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
@@ -372,7 +375,7 @@ namespace ICPFinal {
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->MaximizeBox = false;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"frmAdminPayments";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Fee Payments";

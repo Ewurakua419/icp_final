@@ -28,9 +28,7 @@ namespace ICPFinal {
 		frmDepartment(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		frmDepartment(User^ u)
 		{

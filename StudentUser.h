@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "adminDb.h" // CHANGED: added for getCourses
+#include "adminDb.h"
 #include "frmstudentCourse1.h"
 #include "frmOverallGrades.h"
 #include "frmStudentFees.h"
@@ -23,7 +23,7 @@ public:
         majorID = 0;
     }
 
-    // CHANGED: added. The courses this student has registered for
+
     System::Data::DataTable^ getCourses() {
         return ICPFinal::AdminDb::Query(
             "SELECT c.course_code AS 'Course Code', c.course_title AS 'Course Title', "

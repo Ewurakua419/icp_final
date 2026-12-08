@@ -26,9 +26,7 @@ namespace ICPFinal {
 		frmOverallGrades(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		// studentpage passes in the signed in student
 		frmOverallGrades(User^ u)

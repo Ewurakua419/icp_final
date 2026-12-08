@@ -25,9 +25,7 @@ namespace ICPFinal {
 		profileLecturer(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		profileLecturer(User^ u)
 		{

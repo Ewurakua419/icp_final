@@ -28,9 +28,7 @@ namespace ICPFinal {
 		frmstudentCourse1(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		frmstudentCourse1(User^ u)
 		{

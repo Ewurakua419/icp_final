@@ -33,9 +33,7 @@ namespace ICPFinal {
 		lecturer(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		lecturer(User^ u)
 		{

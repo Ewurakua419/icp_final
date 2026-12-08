@@ -25,9 +25,7 @@ namespace ICPFinal {
 		frmProfile(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		frmProfile(User^ u)
 		{

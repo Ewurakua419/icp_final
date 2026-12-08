@@ -26,9 +26,7 @@ namespace ICPFinal {
 		lecturerpage(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		lecturerpage(User^ u)
 		{
@@ -101,7 +99,7 @@ namespace ICPFinal {
 			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
-			this->menuStrip1->Size = System::Drawing::Size(1476, 42);
+			this->menuStrip1->Size = System::Drawing::Size(1476, 40);
 			this->menuStrip1->TabIndex = 0;
 			this->menuStrip1->Text = L"menuStrip1";
 			// 
@@ -109,7 +107,7 @@ namespace ICPFinal {
 			// 
 			this->coursesToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewCoursesToolStripMenuItem });
 			this->coursesToolStripMenuItem->Name = L"coursesToolStripMenuItem";
-			this->coursesToolStripMenuItem->Size = System::Drawing::Size(118, 38);
+			this->coursesToolStripMenuItem->Size = System::Drawing::Size(118, 36);
 			this->coursesToolStripMenuItem->Text = L"Courses";
 			this->coursesToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::coursesToolStripMenuItem_Click);
 			// 
@@ -127,20 +125,20 @@ namespace ICPFinal {
 					this->generateReportToolStripMenuItem
 			});
 			this->studentsToolStripMenuItem->Name = L"studentsToolStripMenuItem";
-			this->studentsToolStripMenuItem->Size = System::Drawing::Size(107, 38);
+			this->studentsToolStripMenuItem->Size = System::Drawing::Size(107, 36);
 			this->studentsToolStripMenuItem->Text = L"Grades";
 			// 
 			// addGradeToolStripMenuItem
 			// 
 			this->addGradeToolStripMenuItem->Name = L"addGradeToolStripMenuItem";
-			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->addGradeToolStripMenuItem->Size = System::Drawing::Size(321, 44);
 			this->addGradeToolStripMenuItem->Text = L"Add Grade";
 			this->addGradeToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::addGradeToolStripMenuItem_Click);
 			// 
 			// generateReportToolStripMenuItem
 			// 
 			this->generateReportToolStripMenuItem->Name = L"generateReportToolStripMenuItem";
-			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->generateReportToolStripMenuItem->Size = System::Drawing::Size(321, 44);
 			this->generateReportToolStripMenuItem->Text = L"Generate Report";
 			this->generateReportToolStripMenuItem->Click += gcnew System::EventHandler(this, &lecturerpage::generateReportToolStripMenuItem_Click);
 			// 
@@ -148,7 +146,7 @@ namespace ICPFinal {
 			// 
 			this->departmentToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewDepartmentToolStripMenuItem });
 			this->departmentToolStripMenuItem->Name = L"departmentToolStripMenuItem";
-			this->departmentToolStripMenuItem->Size = System::Drawing::Size(169, 38);
+			this->departmentToolStripMenuItem->Size = System::Drawing::Size(169, 36);
 			this->departmentToolStripMenuItem->Text = L"Department ";
 			// 
 			// viewDepartmentToolStripMenuItem
@@ -162,7 +160,7 @@ namespace ICPFinal {
 			// 
 			this->profileToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->viewProfileToolStripMenuItem });
 			this->profileToolStripMenuItem->Name = L"profileToolStripMenuItem";
-			this->profileToolStripMenuItem->Size = System::Drawing::Size(102, 38);
+			this->profileToolStripMenuItem->Size = System::Drawing::Size(102, 36);
 			this->profileToolStripMenuItem->Text = L"Profile";
 			// 
 			// viewProfileToolStripMenuItem

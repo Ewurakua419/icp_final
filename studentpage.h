@@ -28,9 +28,7 @@ namespace ICPFinal {
 		studentpage(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: Add the constructor code here
-			//
+			////
 		}
 		studentpage(User^ u)
 		{

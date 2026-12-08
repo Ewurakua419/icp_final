@@ -26,10 +26,12 @@ namespace ICPFinal {
 		frmAdminSession(void)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 		}
 		frmAdminSession(User^ u)
 		{
 			InitializeComponent();
+			AdminDb::FitToScreen(this);
 			user = u;
 			ClearForm();
 			LoadData("");
@@ -84,6 +86,7 @@ namespace ICPFinal {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAdminSession::typeid));
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
@@ -379,7 +382,7 @@ namespace ICPFinal {
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->MaximizeBox = false;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Name = L"frmAdminSession";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Academic Sessions";

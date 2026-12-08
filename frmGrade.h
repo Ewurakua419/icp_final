@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "FacultyUser.h" // CHANGED: added to use the Faculty class
+#include "FacultyUser.h"
 
 namespace ICPFinal {
 
@@ -31,7 +31,7 @@ namespace ICPFinal {
 		{
 			InitializeComponent();
 			//
-			//TODO: Add the constructor code here
+
 			//
 		}
 		frmGrade(User^ u)
@@ -391,9 +391,8 @@ namespace ICPFinal {
 		return text->Trim();
 	}
 
-	// CHANGED: added. addGrade and updateGrade need an enrollment ID, so look it up
-	// from the picked student and course, among this lecturer's allocations. 0 = none.
 	int FindEnrollment(bool graded) {
+		// Finds the enrollment record for the selected student and course
 		Object^ result = AdminDb::Scalar(
 			"SELECT e.id FROM enrollments e "
 			"JOIN students s ON s.id = e.student_id "
@@ -431,7 +430,7 @@ namespace ICPFinal {
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// CHANGED: the query that was here now lives in Faculty::addGrade
+		// Saves the new grade for the selected student
 		try {
 			int enrollment = FindEnrollment(false);
 			if (enrollment == 0) {
@@ -452,7 +451,7 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// CHANGED: the query that was here now lives in Faculty::updateGrade
+		// Updates the existing grade for the selected student
 		try {
 			int enrollment = FindEnrollment(true);
 			if (enrollment == 0) {
