@@ -1,6 +1,7 @@
 #pragma once
 #include "user.h"
 #include "adminDb.h"
+#include "AdminUser.h" // CHANGED: added to use the new child class
 
 namespace ICPFinal {
 
@@ -925,28 +926,19 @@ namespace ICPFinal {
 			MessageBoxButtons::YesNo, MessageBoxIcon::Question) != System::Windows::Forms::DialogResult::Yes) {
 			return;
 		}
-		MySqlConnection^ conn = gcnew MySqlConnection(AdminDb::ConnectionStr);
-		MySqlTransaction^ trans = nullptr;
+		// CHANGED: the transaction that deletes the course now lives in Admin::delCourse
 		try {
-			conn->Open();
-			trans = conn->BeginTransaction();
-			AdminDb::ExecuteIn(conn, trans, "DELETE FROM programme_courses WHERE course_id = @id", "@id", globalCourseID);
-			AdminDb::ExecuteIn(conn, trans, "DELETE FROM course_prerequisites WHERE course_id = @id", "@id", globalCourseID);
-			AdminDb::ExecuteIn(conn, trans, "DELETE FROM courses WHERE id = @id", "@id", globalCourseID);
-			trans->Commit();
+			Admin^ a = safe_cast<Admin^>(user);
+			a->delCourse(globalCourseID);
 			MessageBox::Show("The course is deleted successfully");
 			ClearForm();
 			LoadCourseList();
 			LoadData("");
 		}
 		catch (Exception^ ex) {
-			AdminDb::Rollback(trans);// puts the programmes and prerequisites back
 			AdminDb::ShowError(ex, nullptr,
 				"This course can't be deleted because students have registered for it, it is allocated to a lecturer, "
 				"or it is a prerequisite of another course.");
-		}
-		finally {
-			conn->Close();
 		}
 	}
 	private: System::Void btnClear_Click(System::Object^ sender, System::EventArgs^ e) {

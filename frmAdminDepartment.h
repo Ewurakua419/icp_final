@@ -1,6 +1,7 @@
 #pragma once
 #include "user.h"
 #include "adminDb.h"
+#include "AdminUser.h" // CHANGED: added to use the new child class
 
 namespace ICPFinal {
 
@@ -397,7 +398,9 @@ namespace ICPFinal {
 			return;
 		}
 		try {
-			AdminDb::Execute("DELETE FROM department WHERE id = @id", "@id", globalDeptID);
+			// CHANGED: was a DELETE query written here
+			Admin^ a = safe_cast<Admin^>(user);
+			a->delDept(globalDeptID);
 			MessageBox::Show("The department is deleted successfully");
 			ClearForm();
 			LoadData("");
