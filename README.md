@@ -18,16 +18,14 @@
 
 ## 1. Set up the database
 1. Start **Apache** and **MySQL** in XAMPP, then open http://localhost/phpmyadmin
-2. Import `academicmanagement (2).sql`. This creates the database. **Re-importing it erases existing tables.**
-3. Import `admin_pages.sql`.
-4. Run the SQL under *Create the admin accounts* below.
+2. Import `academicmanagement (3).sql`. This creates the database. **Re-importing it erases existing tables.**
+3. Run the SQL under *Create the admin accounts* below.
  
 ## 2. Open and run the project
 1. Clone or download the repository and open `ICP Final.slnx`.
 2. In Solution Explorer, expand **References**. If `MySql.Data` has a warning, remove it, then right-click the project, choose **Add > Reference > Browse** and select your `MySql.Data.dll`. The saved path points to a Downloads folder that may not exist on your computer.
-3. Select **Debug** and **x64** in the toolbar.
-4. Choose **Build > Build Solution**, then press **F5**.
-5. Choose a role, click the login button, then enter the email and password.
+3. Choose **Build > Build Solution**, then press **Debug** and **Run without debugging**.
+4. Choose a role, click the login button, then enter the email and password.
  
 
 # Sample admin accounts
