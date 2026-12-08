@@ -2,11 +2,12 @@
 #include "user.h"
 #include "StudentUser.h"
 #include "frmstudentProfile.h"
-#include "frmstudentCourse.h"
+#include "frmstudentCourse1.h"
 #include "frmCourses.h"
 #include "frmLecturers.h"
 #include "frmOverallGrades.h"
 #include "frmTranscript.h"
+#include "frmMyCourses.h"
 
 namespace ICPFinal {
 
@@ -73,6 +74,7 @@ namespace ICPFinal {
 	private: System::Windows::Forms::ToolStripMenuItem^ generateTranscriptToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ feesToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ viewFeesToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ viewPersonalCoursesToolStripMenuItem;
 
 
 	private: System::ComponentModel::IContainer^ components;
@@ -104,6 +106,7 @@ namespace ICPFinal {
 			this->generateTranscriptToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->feesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->viewFeesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->viewPersonalCoursesToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -137,9 +140,9 @@ namespace ICPFinal {
 			// 
 			// coursesToolStripMenuItem1
 			// 
-			this->coursesToolStripMenuItem1->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+			this->coursesToolStripMenuItem1->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
 				this->registerCourseToolStripMenuItem,
-					this->viewCourseToolStripMenuItem
+					this->viewCourseToolStripMenuItem, this->viewPersonalCoursesToolStripMenuItem
 			});
 			this->coursesToolStripMenuItem1->Name = L"coursesToolStripMenuItem1";
 			this->coursesToolStripMenuItem1->Size = System::Drawing::Size(118, 38);
@@ -148,14 +151,14 @@ namespace ICPFinal {
 			// registerCourseToolStripMenuItem
 			// 
 			this->registerCourseToolStripMenuItem->Name = L"registerCourseToolStripMenuItem";
-			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->registerCourseToolStripMenuItem->Size = System::Drawing::Size(371, 44);
 			this->registerCourseToolStripMenuItem->Text = L"Register Course";
 			this->registerCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::registerCourseToolStripMenuItem_Click);
 			// 
 			// viewCourseToolStripMenuItem
 			// 
 			this->viewCourseToolStripMenuItem->Name = L"viewCourseToolStripMenuItem";
-			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(359, 44);
+			this->viewCourseToolStripMenuItem->Size = System::Drawing::Size(371, 44);
 			this->viewCourseToolStripMenuItem->Text = L"View Course";
 			this->viewCourseToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewCourseToolStripMenuItem_Click);
 			// 
@@ -210,6 +213,13 @@ namespace ICPFinal {
 			this->viewFeesToolStripMenuItem->Size = System::Drawing::Size(359, 44);
 			this->viewFeesToolStripMenuItem->Text = L"View Fees";
 			this->viewFeesToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewFeesToolStripMenuItem_Click);
+			//
+			// viewPersonalCoursesToolStripMenuItem
+			//
+			this->viewPersonalCoursesToolStripMenuItem->Name = L"viewPersonalCoursesToolStripMenuItem";
+			this->viewPersonalCoursesToolStripMenuItem->Size = System::Drawing::Size(371, 44);
+			this->viewPersonalCoursesToolStripMenuItem->Text = L"ViewPersonalCourses";
+			this->viewPersonalCoursesToolStripMenuItem->Click += gcnew System::EventHandler(this, &studentpage::viewPersonalCoursesToolStripMenuItem_Click);
 			//
 			// studentpage
 			// 
@@ -266,6 +276,11 @@ private: System::Void generateTranscriptToolStripMenuItem_Click(System::Object^ 
 private: System::Void viewFeesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	Student^ s = safe_cast<Student^>(user);
 	s->viewFees();
+}
+private: System::Void viewPersonalCoursesToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	Student^ s = safe_cast<Student^>(user);
+	ICPFinal::frmMyCourses frmMine(s);
+	frmMine.ShowDialog();
 }
 };
 }
