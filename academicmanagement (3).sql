@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 07, 2026 at 07:53 PM
+-- Generation Time: Dec 08, 2026 at 04:27 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -62,6 +62,22 @@ CREATE TABLE `admins` (
   `staff_id` varchar(50) NOT NULL,
   `office_title` varchar(100) NOT NULL COMMENT 'e.g., Academic Registrar, Finance Officer, System Admin'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`id`, `user_id`, `staff_id`, `office_title`) VALUES
+(1, 61, 'ADM001', 'System Admin'),
+(2, 62, 'ADM002', 'Academic Registrar'),
+(3, 63, 'ADM003', 'Exams Officer'),
+(4, 64, 'ADM004', 'Finance Officer'),
+(5, 65, 'ADM005', 'System Admin'),
+(6, 66, 'ADM006', 'Academic Registrar'),
+(7, 67, 'ADM007', 'Exams Officer'),
+(8, 68, 'ADM008', 'Finance Officer'),
+(9, 69, 'ADM009', 'Exams Officer'),
+(10, 70, 'ADM010', 'Academic Registrar');
 
 -- --------------------------------------------------------
 
@@ -132,7 +148,8 @@ INSERT INTO `course_allocations` (`id`, `lecturer_id`, `course_id`, `session_id`
 (12, 4, 12, 1, '1'),
 (13, 5, 13, 1, '1'),
 (14, 5, 14, 1, '1'),
-(15, 5, 15, 1, '1');
+(15, 5, 15, 1, '1'),
+(16, 6, 14, 1, '2');
 
 -- --------------------------------------------------------
 
@@ -168,7 +185,8 @@ CREATE TABLE `department` (
 INSERT INTO `department` (`id`, `department_name`, `created_at`, `hod_lecturer_id`) VALUES
 (1, 'Computer Science and Information Systems', '2026-12-07 17:12:27', NULL),
 (2, 'Business Administration', '2026-12-07 17:12:27', NULL),
-(3, 'Engineering', '2026-12-07 17:12:27', NULL);
+(3, 'Engineering', '2026-12-07 17:12:27', NULL),
+(5, 'Law and Public Policy', '2026-12-08 03:03:07', 3);
 
 -- --------------------------------------------------------
 
@@ -211,7 +229,13 @@ INSERT INTO `enrollments` (`id`, `student_id`, `course_id`, `session_id`, `semes
 (17, 13, 9, 1, '1', 0, '2026-12-07 17:12:27'),
 (18, 15, 13, 1, '1', 0, '2026-12-07 17:12:27'),
 (19, 14, 14, 1, '1', 0, '2026-12-07 17:12:27'),
-(20, 15, 14, 1, '1', 0, '2026-12-07 17:12:27');
+(20, 15, 14, 1, '1', 0, '2026-12-07 17:12:27'),
+(23, 1, 4, 1, '1', 0, '2026-12-08 02:13:09'),
+(25, 1, 14, 1, '1', 0, '2026-12-08 02:13:38'),
+(26, 16, 1, 1, '1', 0, '2026-12-08 02:14:11'),
+(27, 16, 3, 1, '1', 0, '2026-12-08 02:22:54'),
+(30, 16, 14, 1, '1', 0, '2026-12-08 02:34:21'),
+(31, 16, 4, 1, '1', 0, '2026-12-08 03:24:37');
 
 -- --------------------------------------------------------
 
@@ -231,6 +255,13 @@ CREATE TABLE `fee_payments` (
   `payment_date` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `fee_payments`
+--
+
+INSERT INTO `fee_payments` (`id`, `student_id`, `fee_structure_id`, `amount_paid`, `payment_reference`, `payment_method`, `payment_status`, `payment_date`) VALUES
+(1, 17, 1, 20000.00, 'Second  installment', 'Mobile Money', 'Successful', '2026-12-08 02:45:22');
+
 -- --------------------------------------------------------
 
 --
@@ -248,6 +279,14 @@ CREATE TABLE `fee_structures` (
   `min_results_pct` decimal(5,2) NOT NULL DEFAULT 100.00 COMMENT 'Min % required to view grades'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `fee_structures`
+--
+
+INSERT INTO `fee_structures` (`id`, `programme_id`, `session_id`, `level`, `total_amount`, `min_registration_pct`, `min_results_pct`) VALUES
+(1, 4, 1, 100, 300000.00, 60.00, 100.00),
+(2, 1, 1, 300, 30000.00, 70.00, 100.00);
+
 -- --------------------------------------------------------
 
 --
@@ -260,29 +299,32 @@ CREATE TABLE `grades` (
   `enrollment_id` int(11) NOT NULL,
   `score` decimal(5,2) NOT NULL,
   `grade_letter` varchar(5) DEFAULT NULL,
-  `graded_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `graded_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `is_published` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `grades`
 --
 
-INSERT INTO `grades` (`id`, `enrollment_id`, `score`, `grade_letter`, `graded_at`) VALUES
-(1, 1, 85.00, 'A', '2026-12-07 17:12:27'),
-(2, 2, 78.00, 'B+', '2026-12-07 17:12:27'),
-(3, 3, 72.00, 'B', '2026-12-07 17:12:27'),
-(4, 4, 66.00, 'C+', '2026-12-07 17:12:27'),
-(5, 5, 58.00, 'D+', '2026-12-07 17:12:27'),
-(6, 6, 91.00, 'A', '2026-12-07 17:12:27'),
-(7, 7, 49.00, 'E', '2026-12-07 17:12:27'),
-(8, 8, 63.00, 'C', '2026-12-07 17:12:27'),
-(9, 9, 50.00, 'D', '2026-12-07 17:16:26'),
-(10, 10, 81.00, 'A', '2026-12-07 17:12:27'),
-(11, 11, 69.00, 'C+', '2026-12-07 17:12:27'),
-(12, 12, 55.00, 'D+', '2026-12-07 17:12:27'),
-(13, 13, 88.00, 'A', '2026-12-07 17:12:27'),
-(14, 14, 52.00, 'D', '2026-12-07 17:12:27'),
-(15, 15, 76.00, 'B+', '2026-12-07 17:12:27');
+INSERT INTO `grades` (`id`, `enrollment_id`, `score`, `grade_letter`, `graded_at`, `is_published`) VALUES
+(1, 1, 70.00, 'B', '2026-12-08 03:30:54', 1),
+(2, 2, 78.00, 'B+', '2026-12-07 17:12:27', 0),
+(3, 3, 72.00, 'B', '2026-12-07 17:12:27', 0),
+(4, 4, 60.00, 'C', '2026-12-08 01:43:08', 0),
+(5, 5, 58.00, 'D+', '2026-12-07 17:12:27', 0),
+(6, 6, 91.00, 'A', '2026-12-07 17:12:27', 1),
+(7, 7, 49.00, 'E', '2026-12-07 17:12:27', 1),
+(8, 8, 63.00, 'C', '2026-12-07 17:12:27', 0),
+(9, 9, 50.00, 'D', '2026-12-07 17:16:26', 0),
+(10, 10, 81.00, 'A', '2026-12-07 17:12:27', 0),
+(11, 11, 69.00, 'C+', '2026-12-07 17:12:27', 0),
+(12, 12, 55.00, 'D+', '2026-12-07 17:12:27', 0),
+(13, 13, 88.00, 'A', '2026-12-07 17:12:27', 0),
+(14, 14, 52.00, 'D', '2026-12-07 17:12:27', 0),
+(15, 15, 76.00, 'B+', '2026-12-07 17:12:27', 0),
+(17, 27, 80.00, 'A', '2026-12-08 02:36:18', 0),
+(18, 26, 90.00, 'A', '2026-12-08 03:31:14', 0);
 
 -- --------------------------------------------------------
 
@@ -354,7 +396,8 @@ INSERT INTO `lecturers` (`id`, `user_id`, `staff_id`, `department_id`, `academic
 (2, 2, 'STF102', 1, 'Mr.'),
 (3, 3, 'STF103', 1, 'Dr.'),
 (4, 4, 'STF104', 2, 'Prof.'),
-(5, 5, 'STF105', 3, 'Dr.');
+(5, 5, 'STF105', 3, 'Dr.'),
+(6, 74, 'JD123', 2, 'Dr.');
 
 -- --------------------------------------------------------
 
@@ -380,7 +423,8 @@ INSERT INTO `programmes` (`id`, `department_id`, `programme_name`, `programme_ty
 (1, 1, 'Computer Science', 'BSc', 4, 6),
 (2, 1, 'Management Information Systems', 'BSc', 4, 6),
 (3, 2, 'Business Administration', 'BSc', 4, 6),
-(4, 3, 'Mechanical Engineering', 'BSc', 4, 6);
+(4, 3, 'Mechanical Engineering', 'BSc', 4, 6),
+(5, 5, 'Intro to Court Sessions', 'BSc', 3, 5);
 
 -- --------------------------------------------------------
 
@@ -459,7 +503,35 @@ INSERT INTO `students` (`id`, `user_id`, `index_number`, `programme_id`, `admiss
 (12, 17, '20250012', 3, 1, 100, '2029', 'Active'),
 (13, 18, '20250013', 3, 1, 100, '2029', 'Active'),
 (14, 19, '20250014', 4, 1, 100, '2029', 'Active'),
-(15, 20, '20250015', 4, 1, 100, '2029', 'Active');
+(15, 20, '20250015', 4, 1, 100, '2029', 'Active'),
+(16, 72, '30', 1, 1, 100, '2030', 'Active'),
+(17, 73, '2030002', 4, 1, 100, '2030', 'Active'),
+(18, 75, '41947449', 5, 2, 400, '2029', 'Active');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_clearances`
+--
+
+DROP TABLE IF EXISTS `student_clearances`;
+CREATE TABLE `student_clearances` (
+  `id` int(11) NOT NULL,
+  `student_id` int(11) NOT NULL,
+  `session_id` int(11) NOT NULL,
+  `cleared_for_registration` tinyint(1) NOT NULL DEFAULT 0,
+  `cleared_for_results` tinyint(1) NOT NULL DEFAULT 0,
+  `override_reason` varchar(255) DEFAULT NULL,
+  `updated_by` int(11) DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `student_clearances`
+--
+
+INSERT INTO `student_clearances` (`id`, `student_id`, `session_id`, `cleared_for_registration`, `cleared_for_results`, `override_reason`, `updated_by`, `updated_at`) VALUES
+(1, 18, 1, 1, 1, 'because he is awesome', 62, '2026-12-08 03:07:31');
 
 -- --------------------------------------------------------
 
@@ -527,7 +599,21 @@ INSERT INTO `users` (`id`, `first_name`, `last_name`, `other_names`, `email`, `p
 (57, 'Afua', 'Bonsu', NULL, 'afuabonsu@mail.example.com', '0550000017', 'Af1c7', 'student', 1, '2026-12-07 17:31:40', '2026-12-07 17:31:40', 'uploads/avatars/afua_bonsu.png'),
 (58, 'Ekow', 'Mintah', NULL, 'ekow.mintah@students.example.edu', '0550000018', 'Em6t4', 'student', 1, '2026-12-07 17:31:40', '2026-12-07 17:31:40', 'uploads/avatars/ekow_mintah.png'),
 (59, 'Adjoa', 'Osei', NULL, 'adjoa.osei@mail.example.com', '0550000019', 'Ao3v9', 'student', 1, '2026-12-07 17:31:40', '2026-12-07 17:31:40', 'uploads/avatars/adjoa_osei.png'),
-(60, 'Kweku', 'Badu', NULL, 'kweku.badu25@students.example.edu', '0550000020', 'Kb4w2', 'student', 1, '2026-12-07 17:31:40', '2026-12-07 17:31:40', 'uploads/avatars/kweku_badu.png');
+(60, 'Kweku', 'Badu', NULL, 'kweku.badu25@students.example.edu', '0550000020', 'Kb4w2', 'student', 1, '2026-12-07 17:31:40', '2026-12-07 17:31:40', 'uploads/avatars/kweku_badu.png'),
+(61, 'Adwoa', 'Sarpong', NULL, 'adwoa.sarpong.admin@example.edu', NULL, 'Admin@Demo01', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(62, 'Nana', 'Frimpong', NULL, 'nana.frimpong.admin@example.edu', NULL, 'Admin@Demo02', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(63, 'Esi', 'Quaye', NULL, 'esi.quaye.admin@example.edu', NULL, 'Admin@Demo03', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(64, 'Fiifi', 'Annan', NULL, 'fiifi.annan.admin@example.edu', NULL, 'Admin@Demo04', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(65, 'Amara', 'Okafor', NULL, 'amara.okafor.admin@example.edu', NULL, 'Admin@Demo05', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(66, 'Wanjiru', 'Kamau', NULL, 'wanjiru.kamau.admin@example.edu', NULL, 'Admin@Demo06', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(67, 'Tendai', 'Moyo', NULL, 'tendai.moyo.admin@example.edu', NULL, 'Admin@Demo07', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(68, 'Aline', 'Uwase', NULL, 'aline.uwase.admin@example.edu', NULL, 'Admin@Demo08', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(69, 'Kwabena', 'Antwi', NULL, 'kwabena.antwi.admin@example.edu', NULL, 'Admin@Demo09', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(70, 'Mariam', 'Diallo', NULL, 'mariam.diallo.admin@example.edu', NULL, 'Admin@Demo10', 'admin', 1, '2026-12-07 23:13:28', '2026-12-07 23:13:28', 'uploads/avatars/default.png'),
+(72, 'Lois', 'Amoah', '-', 'lois.amoah@example.edu', '045678234', 'lololo', 'student', 1, '2026-12-08 01:46:02', '2026-12-08 01:46:02', 'uploads/avatars/avatar_c63002c097e34d9482df123a316b4079.jpeg'),
+(73, 'Haris', 'Issah', NULL, 'h.issah@example.edu', '022299934', 'harisha', 'student', 1, '2026-12-08 02:43:58', '2026-12-08 02:43:58', 'uploads/avatars/avatar_91b0d95fb2f74337b8727a41daa51968.jpg'),
+(74, 'Jamal', 'Musiala', NULL, 'jamal@example.edu', '02346931', 'lecturer123', 'lecturer', 1, '2026-12-08 03:01:25', '2026-12-08 03:05:04', 'uploads/avatars/default.png'),
+(75, 'Gabriel', 'Akurang', NULL, 'akurang@example.edu', '023945823', 'student123', 'student', 1, '2026-12-08 03:02:33', '2026-12-08 03:05:51', 'uploads/avatars/default.png');
 
 --
 -- Indexes for dumped tables
@@ -661,6 +747,15 @@ ALTER TABLE `students`
   ADD KEY `idx_student_session` (`admission_session_id`);
 
 --
+-- Indexes for table `student_clearances`
+--
+ALTER TABLE `student_clearances`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_student_session_clearance` (`student_id`,`session_id`),
+  ADD KEY `idx_sc_session` (`session_id`),
+  ADD KEY `idx_sc_updater` (`updated_by`);
+
+--
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
@@ -681,7 +776,7 @@ ALTER TABLE `academic_sessions`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `courses`
@@ -693,7 +788,7 @@ ALTER TABLE `courses`
 -- AUTO_INCREMENT for table `course_allocations`
 --
 ALTER TABLE `course_allocations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `course_prerequisites`
@@ -705,31 +800,31 @@ ALTER TABLE `course_prerequisites`
 -- AUTO_INCREMENT for table `department`
 --
 ALTER TABLE `department`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `enrollments`
 --
 ALTER TABLE `enrollments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `fee_payments`
 --
 ALTER TABLE `fee_payments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `fee_structures`
 --
 ALTER TABLE `fee_structures`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `grades`
 --
 ALTER TABLE `grades`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `grading_scale`
@@ -747,13 +842,13 @@ ALTER TABLE `graduation_requirements`
 -- AUTO_INCREMENT for table `lecturers`
 --
 ALTER TABLE `lecturers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `programmes`
 --
 ALTER TABLE `programmes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `programme_courses`
@@ -765,13 +860,19 @@ ALTER TABLE `programme_courses`
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `student_clearances`
+--
+ALTER TABLE `student_clearances`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
 
 --
 -- Constraints for dumped tables
@@ -865,6 +966,14 @@ ALTER TABLE `students`
   ADD CONSTRAINT `fk_student_prog` FOREIGN KEY (`programme_id`) REFERENCES `programmes` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_student_session` FOREIGN KEY (`admission_session_id`) REFERENCES `academic_sessions` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_student_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `student_clearances`
+--
+ALTER TABLE `student_clearances`
+  ADD CONSTRAINT `fk_sc_session` FOREIGN KEY (`session_id`) REFERENCES `academic_sessions` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_sc_student` FOREIGN KEY (`student_id`) REFERENCES `students` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_sc_updater` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
