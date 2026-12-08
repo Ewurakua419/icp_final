@@ -153,6 +153,7 @@
     <ClCompile Include="frmProfile.cpp" />
     <ClCompile Include="frmReport.cpp" />
     <ClCompile Include="frmstudentCourse.cpp" />
+    <ClCompile Include="frmstudentCourse1.cpp" />
     <ClCompile Include="frmstudentProfile.cpp" />
     <ClCompile Include="frmTranscript.cpp" />
     <ClCompile Include="lecturer.cpp" />
@@ -172,7 +173,9 @@
     <ClInclude Include="adminDb.h" />
     <ClInclude Include="AdminUser.h" />
     <ClInclude Include="FacultyUser.h" />
-    <ClInclude Include="frmstudentCourse.h" />
+    <ClInclude Include="frmstudentCourse1.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="StudentUser.h" />
     <ClInclude Include="frmAdminAccount.h">
       <FileType>CppForm</FileType>

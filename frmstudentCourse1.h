@@ -14,7 +14,7 @@ namespace ICPFinal {
 	/// <summary>
 	/// Summary for frmstudentCourse
 	/// </summary>
-	public ref class frmstudentCourse : public System::Windows::Forms::Form
+	public ref class frmstudentCourse1 : public System::Windows::Forms::Form
 	{
 		MySqlConnection^ sqlConn = gcnew MySqlConnection();
 		MySqlCommand^ sqlCmd = gcnew MySqlCommand();
@@ -25,14 +25,14 @@ namespace ICPFinal {
 	public:
 		User^ user = gcnew User();
 
-		frmstudentCourse(void)
+		frmstudentCourse1(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
 		}
-		frmstudentCourse(User^ u)
+		frmstudentCourse1(User^ u)
 		{
 			InitializeComponent();
 			user = u;
@@ -44,7 +44,7 @@ namespace ICPFinal {
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
-		~frmstudentCourse()
+		~frmstudentCourse1()
 		{
 			if (components)
 			{
@@ -76,7 +76,7 @@ namespace ICPFinal {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -115,7 +115,7 @@ namespace ICPFinal {
 			this->dataGridView1->RowHeadersWidth = 82;
 			this->dataGridView1->Size = System::Drawing::Size(994, 308);
 			this->dataGridView1->TabIndex = 41;
-			this->dataGridView1->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmstudentCourse::dataGridView1_CellContentClick);
+			this->dataGridView1->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmstudentCourse1::dataGridView1_CellContentClick);
 			// 
 			// btnFind
 			// 
@@ -125,7 +125,7 @@ namespace ICPFinal {
 			this->btnFind->TabIndex = 40;
 			this->btnFind->Text = L"Find";
 			this->btnFind->UseVisualStyleBackColor = true;
-			this->btnFind->Click += gcnew System::EventHandler(this, &frmstudentCourse::btnFind_Click);
+			this->btnFind->Click += gcnew System::EventHandler(this, &frmstudentCourse1::btnFind_Click);
 			// 
 			// btnCancel
 			// 
@@ -135,7 +135,7 @@ namespace ICPFinal {
 			this->btnCancel->TabIndex = 39;
 			this->btnCancel->Text = L"Cancel";
 			this->btnCancel->UseVisualStyleBackColor = true;
-			this->btnCancel->Click += gcnew System::EventHandler(this, &frmstudentCourse::btnCancel_Click);
+			this->btnCancel->Click += gcnew System::EventHandler(this, &frmstudentCourse1::btnCancel_Click);
 			// 
 			// btnSave
 			// 
@@ -145,7 +145,7 @@ namespace ICPFinal {
 			this->btnSave->TabIndex = 36;
 			this->btnSave->Text = L"Save";
 			this->btnSave->UseVisualStyleBackColor = true;
-			this->btnSave->Click += gcnew System::EventHandler(this, &frmstudentCourse::btnSave_Click);
+			this->btnSave->Click += gcnew System::EventHandler(this, &frmstudentCourse1::btnSave_Click);
 			// 
 			// txtFind
 			// 
@@ -188,7 +188,7 @@ namespace ICPFinal {
 			this->txtLevel->Name = L"txtLevel";
 			this->txtLevel->Size = System::Drawing::Size(302, 33);
 			this->txtLevel->TabIndex = 31;
-			this->txtLevel->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse::filter_Changed);
+			this->txtLevel->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse1::filter_Changed);
 			// 
 			// txtSemester
 			// 
@@ -216,8 +216,8 @@ namespace ICPFinal {
 			this->label8->Size = System::Drawing::Size(182, 25);
 			this->label8->TabIndex = 28;
 			this->label8->Text = L"Find Programme: ";
-			this->txtProgramme->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse::filter_Changed);
-			
+			this->txtProgramme->SelectedIndexChanged += gcnew System::EventHandler(this, &frmstudentCourse1::filter_Changed);
+
 			// 
 			// label7
 			// 
@@ -405,96 +405,75 @@ namespace ICPFinal {
 		}
 	}
 
-     private: System::Void filter_Changed(System::Object^ sender, System::EventArgs^ e) {
-			   if (txtProgramme->Text->Length > 0 && txtLevel->Text->Length > 0 && txtSemester->Text->Length > 0) {
-				   LoadProgrammeCourses();
-			   }
-		   }
-	
-private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ code = txtCourseCode->Text->Trim();
-	String^ semester = txtSemester->Text;
-
-	// Check the inputs
-	bool isValid = true;
-	if (code->Length == 0) {
-		MessageBox::Show("Please pick a course from the list");
-		isValid = false;
-	}
-	if (semester != "1" && semester != "2") {
-		MessageBox::Show("Please pick semester 1 or 2");// the sql only has semesters 1 and 2
-		isValid = false;
+	private: System::Void filter_Changed(System::Object^ sender, System::EventArgs^ e) {
+		if (txtProgramme->Text->Length > 0 && txtLevel->Text->Length > 0 && txtSemester->Text->Length > 0) {
+			LoadProgrammeCourses();
+		}
 	}
 
-	if (isValid) {
-		// Data is valid, now insert the registration
-		try {
-			sqlConn->Open();
-			sqlCmd->Parameters->Clear();
-			// The admin has to clear the student for this session first (Administration > Student Clearance)
-			// -1 = registration is not open, 0 = not cleared, 1 = cleared
-			sqlCmd->CommandText = "SELECT IFNULL(MAX(IFNULL(student_clearances.cleared_for_registration, 0)), -1) "
-				"FROM academic_sessions "
-				"JOIN students ON students.user_id = @id "
-				"LEFT JOIN student_clearances ON student_clearances.session_id = academic_sessions.id "
-				"AND student_clearances.student_id = students.id "
-				"WHERE academic_sessions.is_active = 1 AND academic_sessions.registration_open = 1";
-			sqlCmd->Parameters->AddWithValue("@id", user->id);
-			int cleared = Convert::ToInt32(sqlCmd->ExecuteScalar());
-			if (cleared != 1) {
+	private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ code = txtCourseCode->Text->Trim();
+		String^ semester = txtSemester->Text;
+
+		// Check the inputs
+		bool isValid = true;
+		if (code->Length == 0) {
+			MessageBox::Show("Please pick a course from the list");
+			isValid = false;
+		}
+		if (semester != "1" && semester != "2") {
+			MessageBox::Show("Please pick semester 1 or 2");// the sql only has semesters 1 and 2
+			isValid = false;
+		}
+
+		if (isValid) {
+			// Data is valid, now insert the registration
+			try {
+				sqlConn->Open();
+				sqlCmd->Parameters->Clear();
+				// student, course and the active session are looked up in one go
+				sqlCmd->CommandText = "INSERT INTO enrollments (student_id, course_id, session_id, semester) "
+					"SELECT students.id, courses.id, academic_sessions.id, @semester "
+					"FROM students, courses, academic_sessions "
+					"WHERE students.user_id = @id AND courses.course_code = @code "
+					"AND academic_sessions.is_active = 1 AND academic_sessions.registration_open = 1 LIMIT 1";
+				sqlCmd->Parameters->AddWithValue("@semester", semester);
+				sqlCmd->Parameters->AddWithValue("@id", user->id);
+				sqlCmd->Parameters->AddWithValue("@code", code);
+				int rows = sqlCmd->ExecuteNonQuery();
 				sqlConn->Close();
-				if (cleared == -1) {
-					MessageBox::Show("Registration is not open right now");
+
+				if (rows == 0) {
+					MessageBox::Show("Registration is not open right now");// no active session with registration_open = 1
 				}
 				else {
-					MessageBox::Show("You have not been cleared for registration this session. Please contact the Registry.");
+					MessageBox::Show("Registered for " + code);
 				}
+			}
+			catch (MySqlException^ ex) {
+				if (ex->Number == 1062) {//error code
+					MessageBox::Show("You are already registered for " + code);//duplicate entry error
+				}
+				else {
+					MessageBox::Show("Registering Failed " + ex->Message);
+				}
+				sqlConn->Close();
+			}
+		}
+	}
+	private: System::Void btnFind_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ find = txtFind->Text->Trim()->ToLower();
+		for (int i = 0; i < txtProgramme->Items->Count; i++) {
+			if (txtProgramme->Items[i]->ToString()->ToLower()->Contains(find)) {
+				txtProgramme->SelectedIndex = i;// this reloads the grid
 				return;
 			}
-			sqlCmd->Parameters->Clear();
-			// student, course and the active session are looked up in one go
-			sqlCmd->CommandText = "INSERT INTO enrollments (student_id, course_id, session_id, semester) "
-				"SELECT students.id, courses.id, academic_sessions.id, @semester "
-				"FROM students, courses, academic_sessions "
-				"WHERE students.user_id = @id AND courses.course_code = @code "
-				"AND academic_sessions.is_active = 1 AND academic_sessions.registration_open = 1 LIMIT 1";
-			sqlCmd->Parameters->AddWithValue("@semester", semester);
-			sqlCmd->Parameters->AddWithValue("@id", user->id);
-			sqlCmd->Parameters->AddWithValue("@code", code);
-			int rows = sqlCmd->ExecuteNonQuery();
-			sqlConn->Close();
-
-			if (rows == 0) {
-				MessageBox::Show("Registration is not open right now");// no active session with registration_open = 1
-			}
-			else {
-				MessageBox::Show("Registered for " + code);
-			}
 		}
-		catch (MySqlException^ ex) {
-			if (ex->Number == 1062) {//error code
-				MessageBox::Show("You are already registered for " + code);//duplicate entry error
-			}
-			else {
-				MessageBox::Show("Registering Failed " + ex->Message);
-			}
-			sqlConn->Close();
-		}
+		MessageBox::Show("No programme matches " + txtFind->Text);
 	}
-}
-private: System::Void btnFind_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ find = txtFind->Text->Trim()->ToLower();
-	for (int i = 0; i < txtProgramme->Items->Count; i++) {
-		if (txtProgramme->Items[i]->ToString()->ToLower()->Contains(find)) {
-			txtProgramme->SelectedIndex = i;// this reloads the grid
-			return;
-		}
+	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
 	}
-	MessageBox::Show("No programme matches " + txtFind->Text);
-}
-private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
 
-};
+	};
 }

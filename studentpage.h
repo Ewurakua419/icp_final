@@ -2,12 +2,11 @@
 #include "user.h"
 #include "StudentUser.h"
 #include "frmstudentProfile.h"
-#include "frmstudentCourse.h"
+#include "frmstudentCourse1.h"
 #include "frmCourses.h"
 #include "frmLecturers.h"
 #include "frmOverallGrades.h"
 #include "frmTranscript.h"
-#include "frmstudentCourse.h"
 
 namespace ICPFinal {
 
@@ -247,7 +246,7 @@ private: System::Void generateTranscriptToolStripMenuItem_Click(System::Object^ 
 	frmTranscript.ShowDialog();
 }
 private: System::Void registerCourseToolStripMenuItem_Click_1(System::Object^ sender, System::EventArgs^ e) {
-	ICPFinal::frmstudentCourse frmstudentCourse(user);
+	ICPFinal::frmstudentCourse1 frmstudentCourse(user);
 	frmstudentCourse.ShowDialog();
 }
 };

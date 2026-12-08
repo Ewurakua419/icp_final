@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "frmstudentCourse.h"
+#include "frmstudentCourse1.h"
 #include "frmOverallGrades.h"
 
 using namespace System;
@@ -23,7 +23,7 @@ public:
 
     // Reuses the existing registration form and its checks
     void enrollCourse() {
-        ICPFinal::frmstudentCourse form(this);
+        ICPFinal::frmstudentCourse1 form(this);
         form.ShowDialog();
     }
 
