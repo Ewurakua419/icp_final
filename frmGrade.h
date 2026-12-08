@@ -1,6 +1,6 @@
 #pragma once
 #include "user.h"
-#include "FacultyUser.h" // CHANGED: added to use the Faculty class
+#include "FacultyUser.h"
 
 namespace ICPFinal {
 
@@ -391,7 +391,6 @@ namespace ICPFinal {
 		return text->Trim();
 	}
 
-	// CHANGED: added. addGrade and updateGrade need an enrollment ID, so look it up
 	// from the picked student and course, among this lecturer's allocations. 0 = none.
 	int FindEnrollment(bool graded) {
 		Object^ result = AdminDb::Scalar(
@@ -431,7 +430,6 @@ namespace ICPFinal {
 private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// CHANGED: the query that was here now lives in Faculty::addGrade
 		try {
 			int enrollment = FindEnrollment(false);
 			if (enrollment == 0) {
@@ -452,7 +450,6 @@ private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e
 private: System::Void btnUpdate_Click(System::Object^ sender, System::EventArgs^ e) {
 	double score = 0;
 	if (CheckInputs(score)) {
-		// CHANGED: the query that was here now lives in Faculty::updateGrade
 		try {
 			int enrollment = FindEnrollment(true);
 			if (enrollment == 0) {
